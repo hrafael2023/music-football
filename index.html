@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("mf-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Música &amp; Futebol</title>
+<meta name="description" content="Discos de 7&quot; e 12&quot; lançados por jogadores de futebol brasileiros.">
+<style>
+:root{
+  --bg:#FFFFFF;--ink:#000000;--ink-2:#3C3C3C;--ink-3:#8C8C8C;
+  --line:rgba(0,0,0,.14);--line-2:#000000;--on:rgba(0,0,0,.04);--plate:#F1F1F1;
+  --grot:"Helvetica Neue",Helvetica,"Nimbus Sans","Arial Nova",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000000;--ink:#FFFFFF;--ink-2:#C8C8C8;--ink-3:#7A7A7A;
+  --line:rgba(255,255,255,.18);--line-2:#FFFFFF;--on:rgba(255,255,255,.06);--plate:#1B1B1B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--ink:#FFFFFF;--ink-2:#C8C8C8;--ink-3:#7A7A7A;
+  --line:rgba(255,255,255,.18);--line-2:#FFFFFF;--on:rgba(255,255,255,.06);--plate:#1B1B1B;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--grot);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(14px,3vw,36px) clamp(16px,4vw,40px) 40px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+header{border-bottom:1px solid var(--line-2);padding-bottom:20px}
+header h1{font-weight:700;font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1;letter-spacing:-.035em;margin:0;padding-bottom:.06em}
+header p{font-size:clamp(calc(1.05rem - 2pt),calc(1.6vw - 2pt),calc(1.35rem - 2pt));line-height:1.3;letter-spacing:-.01em;max-width:40ch;margin:18px 0 0}
+
+.filters{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 calc(-1 * clamp(16px,4vw,40px)) 24px;padding:0 clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.frow{display:flex;align-items:baseline;gap:22px;padding:12px 0;overflow-x:auto;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.frow+.frow{border-top:1px solid var(--line)}
+.flabel{flex:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);min-width:72px}
+.fb{flex:none;border:0;background:transparent;padding:2px 0;font-size:15px;color:var(--ink-2);white-space:nowrap}
+.fb:hover{color:var(--ink)}
+.fb[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.fb:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.count{margin-left:auto;flex:none;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-left:22px}
+
+.sec h2{font-weight:700;font-size:1.4rem;letter-spacing:-.02em;margin:0}
+.sec p.sub{margin:2px 0 20px;color:var(--ink-3);font-size:14px}
+.sec+.sec{margin-top:64px}
+.sec[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:36px 20px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+
+figure.rec{margin:0;display:flex;flex-direction:column;gap:12px}
+figure.rec[hidden]{display:none}
+.cover{position:relative;aspect-ratio:1/1;background:var(--plate);border:1px solid var(--line);overflow:hidden;transition:border-color .2s}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+figure.rec:hover .cover{border-color:var(--ink-3)}
+.fmt{position:absolute;top:8px;left:8px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;padding:3px 7px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+figcaption{font-size:14px;line-height:1.3}
+figcaption b{display:block;font-weight:700}
+figcaption span{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+
+.empty{color:var(--ink-3);padding:40px 0}
+.empty[hidden]{display:none}
+
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line-2);padding-top:16px;margin-top:64px;font-size:13px}
+.theme-tg{width:32px;height:32px;border:1px solid var(--ink);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.theme-tg:hover{background:var(--on)}
+.theme-tg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.theme-tg svg{transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.theme-tg[aria-pressed="true"] svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Música &amp; Futebol</h1>
+    <p>Discos de 7” e 12” lançados por jogadores brasileiros, e os discos em que artistas homenageiam craques ou gravam músicas compostas por eles.</p>
+  </header>
+
+  <nav class="filters" aria-label="Filtros">
+    <div class="frow" role="group" aria-label="Formato">
+      <span class="flabel">Formato</span>
+      <button class="fb" data-fmt="all" aria-pressed="true">Todos</button>
+      <button class="fb" data-fmt='7"' aria-pressed="false">7”</button>
+      <button class="fb" data-fmt='12"' aria-pressed="false">12”</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="frow" role="group" aria-label="Jogador" id="players">
+      <span class="flabel">Jogador</span>
+      <button class="fb" data-pl="all" aria-pressed="true">Todos</button>
+    </div>
+  </nav>
+
+  <section class="sec" id="sec-main">
+    <h2>Discos dos jogadores</h2>
+    <p class="sub">Lançados por jogadores brasileiros</p>
+    <div class="grid" id="grid-main"></div>
+  </section>
+
+  <section class="sec" id="sec-extra">
+    <h2>Extras</h2>
+    <p class="sub">Artistas que homenageiam ou cantam músicas compostas por jogadores brasileiros</p>
+    <div class="grid" id="grid-extra"></div>
+  </section>
+
+  <p class="empty" id="empty" hidden>Nenhum disco com esses filtros.</p>
+
+  <footer>
+    <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas</span>
+    <button class="theme-tg" type="button" title="Modo claro/escuro (C)" aria-pressed="false" aria-label="Alternar modo claro e escuro"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </footer>
+</div>
+
+<script>
+// nome: como aparece no disco · jogador: usado no filtro (null = sem jogador definido)
+const DISCOS = [
+  {img:"01.jpg", nome:"Jairzinho", titulo:"Jair da Bola", ano:"1971", fmt:'7"'},
+  {img:"02.jpg", nome:"Junior", titulo:"Voa Canarinho", ano:"1982", fmt:'7"'},
+  {img:"03.jpg", nome:"Marinho", titulo:"Eu Sou Assim", ano:"1975", fmt:'7"'},
+  {img:"04.jpg", nome:"Nunes", titulo:"Nunes e a Banda Ultraleve", ano:"1989", fmt:'12"'},
+  {img:"05.jpg", nome:"Pelé", titulo:"Moleque Danado", ano:"1979", fmt:'7"'},
+  {img:"06.jpg", nome:"Sócrates", titulo:"Casa de Caboclo", ano:"1980", fmt:'12"'},
+  {img:"07.jpg", nome:"Escurinho", titulo:"O Lance", ano:null, fmt:'7"'},
+  {img:"08.jpg", nome:"Figueroa", titulo:"A Grande Atração", ano:"1975", fmt:'7"'},
+  {img:"09.jpg", nome:"Zico", titulo:"Batuquê de Praia (c/ Fagner)", ano:"1982", fmt:'7"'},
+  {img:"10.jpg", nome:"Junior", titulo:"Vibrar de Novo", ano:"1984", fmt:'12"'},
+  {img:"11.jpg", nome:"Pelé", titulo:"Tabelinha (c/ Elis Regina)", ano:"1970", fmt:'7"'},
+  {img:"12.jpg", nome:"Sócrates", titulo:"Couro de Boi", ano:"1980", fmt:'7"'},
+  {img:"13.jpg", nome:"Pelé", titulo:"Meu Mundo é uma Bola", ano:"1977", fmt:'7"'},
+  {img:"14.jpg", nome:"Junior", titulo:"Macarrão com Feijoada", ano:"1985", fmt:'7"'},
+  {img:"15.jpg", nome:"Pelé", titulo:"Pacto Moral", ano:"1989", fmt:'7"'},
+  {img:"16.jpg", nome:"Junior", titulo:"Junior", ano:"1984", fmt:'12"'},
+  {img:"17.jpg", nome:"Serginho", titulo:"Camisa 9", ano:"1983", fmt:'12"'},
+  {img:"18.jpg", nome:"Junior", titulo:"Tem Que Arrebentar!", ano:"1990", fmt:'12"'},
+  {img:"19.jpg", nome:"Raul Plassmann", titulo:"Eu Te Amo, Tu Me Amas", ano:null, fmt:'7"'},
+  {extra:true, img:"20.jpg", nome:"Garrincha", titulo:"Receita de Balanço (c/ Elza Soares)", ano:"1964", fmt:'7"'},
+  {extra:true, img:"21.jpg", nome:"Neto", titulo:"Tom Zé & Gereba", ano:"1990", fmt:'12"'},
+  {extra:true, img:"22.jpg", nome:"Jorge Ben", jogador:"Falcão", titulo:"Falcão (L'Ottavo Re di Roma)", ano:"1983", fmt:'7"'},
+  {extra:true, img:"23.png", nome:"Wilson Miranda", jogador:"Pelé", titulo:"Obrigado Pelé", ano:"1971", fmt:'7"'},
+  {extra:true, img:"24.jpg", nome:"Rivelino", titulo:"O Canto Paracambi do Curió", ano:null, fmt:'7"'},
+  {extra:true, img:"25.jpg", nome:"Tostão", titulo:"Trilha do filme Tostão, a Fera de Ouro (c/ Milton Nascimento)", ano:"1970", fmt:'12"'},
+  {extra:true, img:"26.jpg", nome:"Mauro Farina", jogador:null, titulo:"Ciao Amigo", ano:"1983", fmt:'7"'},
+];
+DISCOS.forEach(d => { if (!("jogador" in d)) d.jogador = d.nome; });
+
+const state = {fmt:"all", pl:"all"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtLabel = f => f.replace('"', "”");
+
+// cards
+DISCOS.forEach(d => {
+  const fig = document.createElement("figure");
+  fig.className = "rec";
+  const quem = d.jogador && d.jogador !== d.nome ? `${d.nome} · homenagem a ${d.jogador}` : d.nome;
+  fig.innerHTML = `<div class="cover"><img src="covers/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy"><span class="fmt">${fmtLabel(d.fmt)}</span></div>
+    <figcaption><b>${esc(quem)}</b>${esc(d.titulo)}<span>${d.ano || "ano desconhecido"} · ${fmtLabel(d.fmt)}</span></figcaption>`;
+  d.el = fig;
+  (d.extra ? $("#grid-extra") : $("#grid-main")).appendChild(fig);
+});
+
+// botões de jogador: ordenados por número de discos, depois nome
+const tally = {};
+DISCOS.forEach(d => { if (d.jogador) tally[d.jogador] = (tally[d.jogador] || 0) + 1; });
+Object.keys(tally)
+  .sort((a, b) => tally[b] - tally[a] || a.localeCompare(b, "pt-BR"))
+  .forEach(p => {
+    const b = document.createElement("button");
+    b.className = "fb"; b.dataset.pl = p; b.setAttribute("aria-pressed", "false");
+    b.textContent = p;
+    $("#players").appendChild(b);
+  });
+
+function apply() {
+  let n = 0, nMain = 0, nExtra = 0;
+  DISCOS.forEach(d => {
+    const ok = (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.jogador === state.pl);
+    d.el.hidden = !ok;
+    if (ok) { n++; d.extra ? nExtra++ : nMain++; }
+  });
+  $("#sec-main").hidden = !nMain;
+  $("#sec-extra").hidden = !nExtra;
+  $("#empty").hidden = n > 0;
+  $("#count").textContent = n === 1 ? "1 disco" : `${n} discos`;
+  document.querySelectorAll("[data-fmt]").forEach(b => b.setAttribute("aria-pressed", b.dataset.fmt === state.fmt));
+  document.querySelectorAll("[data-pl]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pl === state.pl));
+  const q = new URLSearchParams();
+  if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
+  if (state.pl !== "all") q.set("jogador", state.pl);
+  history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
+}
+
+document.querySelector(".filters").addEventListener("click", e => {
+  const b = e.target.closest(".fb"); if (!b) return;
+  if (b.dataset.fmt) state.fmt = b.dataset.fmt;
+  if (b.dataset.pl) state.pl = b.dataset.pl;
+  apply();
+});
+
+// filtros vindos da URL (?formato=7&jogador=Junior)
+const qs = new URLSearchParams(location.search);
+if (["7", "12"].includes(qs.get("formato"))) state.fmt = qs.get("formato") + '"';
+if (qs.get("jogador") && tally[qs.get("jogador")]) state.pl = qs.get("jogador");
+apply();
+
+// tema
+const tg = $(".theme-tg");
+const isDark = () => (document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+const syncTg = () => tg.setAttribute("aria-pressed", isDark());
+function toggleTheme() {
+  const t = isDark() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("mf-theme", t); } catch (e) {}
+  syncTg();
+}
+tg.addEventListener("click", toggleTheme);
+addEventListener("keydown", e => { if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) toggleTheme(); });
+syncTg();
+</script>
+</body>
+</html>
