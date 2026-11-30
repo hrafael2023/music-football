@@ -149,7 +149,7 @@ DISCOS.forEach(d => {
   fig.className = "rec";
   const quem = d.jogador && d.jogador !== d.nome ? `${d.nome} · homenagem a ${d.jogador}` : d.nome;
   fig.innerHTML = `<div class="cover"><img src="covers/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy"></div>
-    <figcaption><b>${esc(quem)}</b>${esc(d.titulo)}<span>${d.ano || "ano desconhecido"}</span></figcaption>`;
+    <figcaption><b>${esc(quem)}</b>${esc(d.titulo)}<span>${d.ano || "ano desconhecido"} · ${d.fmt.replace('"', "”")}</span></figcaption>`;
   d.el = fig;
   (d.extra ? $("#grid-extra") : $("#grid-main")).appendChild(fig);
 });
