@@ -12,10 +12,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v1.4 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v1.5 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.5 | 30/11/2026 | Textos dos discos extras: jogador em destaque, artista e título abaixo |
 | v1.4 | 30/11/2026 | Versão no rodapé |
 | v1.3 | 30/11/2026 | Formato (7”/12”) de volta na legenda |
 | v1.2 | 30/11/2026 | Filtros em combos, grade de 3 colunas, sem selo sobre a capa |
