@@ -81,7 +81,7 @@ button{font:inherit;color:inherit}
   background:transparent no-repeat right 2px center/14px var(--seta)}
 .ordenar select:focus{outline:none}
 .ordenar .combo-painel{top:calc(100% + 6px);left:-8px;width:220px}
-.filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 0;position:sticky;top:60px;z-index:10;background:var(--paper)}
+.filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 0;position:sticky;top:60px;z-index:10;background:var(--paper)}
 .filtros label{display:block;padding:10px 16px 12px;border-left:1px solid var(--line)}
 .filtros label:first-child{border-left:0}
 .filtros label:focus-within{background:var(--tile)}
@@ -121,7 +121,8 @@ button{font:inherit;color:inherit}
 .com-combo.tem-valor .combo-botao{background-image:none}
 @media (max-width:640px){
   .filtros{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .filtros label:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+  .filtros label:nth-child(3){border-left:0}
+  .filtros label:nth-child(n+3){border-top:1px solid var(--line)}
 }
 
 /* seções */
@@ -147,6 +148,9 @@ button{font:inherit;color:inherit}
 .disco-fmt{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;font-weight:600}
 .disco-jog{margin:0;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
 .disco-tit{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+.disco-sel{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
+.disco-sel a{color:inherit;font-family:var(--mono);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.disco-sel a:hover{color:var(--ink);text-decoration-color:currentColor}
 @media (max-width:520px){.disco-info{padding:12px 12px 16px}.disco-jog{font-size:15px}}
 
 .vazio{border:1px solid var(--line);padding:40px 24px;color:var(--muted);margin:0 0 64px}
@@ -190,6 +194,9 @@ button{font:inherit;color:inherit}
     <label><span class="rot">Jogador</span>
       <select id="f-pl"><option value="all">Todos</option></select>
     </label>
+    <label><span class="rot">Gravadora</span>
+      <select id="f-grav"><option value="all">Todas</option></select>
+    </label>
   </nav>
 
   <div class="vista">
@@ -216,40 +223,40 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.12 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.13 · 07/12/2026</a>
 </div></footer>
 
 <script>
 const DISCOS = [
-  {img:"01.jpg", nome:"Jairzinho", titulo:"Jair da Bola", ano:"1971", fmt:'7"'},
-  {img:"02.jpg", nome:"Junior", titulo:"Voa Canarinho", ano:"1982", fmt:'7"'},
-  {img:"03.jpg", nome:"Marinho", titulo:"Eu Sou Assim", ano:"1975", fmt:'7"'},
-  {img:"04.jpg", nome:"Nunes", titulo:"Nunes e a Banda Ultraleve", ano:"1989", fmt:'12"'},
-  {img:"05.jpg", nome:"Pelé", titulo:"Moleque Danado", ano:"1979", fmt:'7"'},
-  {img:"06.jpg", nome:"Sócrates", titulo:"Casa de Caboclo", ano:"1980", fmt:'12"'},
-  {img:"07.jpg", nome:"Escurinho", titulo:"O Lance", ano:null, fmt:'7"'},
+  {img:"01.jpg", nome:"Jairzinho", titulo:"Jair da Bola", ano:"1971", fmt:'7"', grav:"RCA Victor", cod:"LC-6694", dg:12010431},
+  {img:"02.jpg", nome:"Junior", titulo:"Voa Canarinho", ano:"1982", fmt:'7"', grav:"RCA Especial", cod:"101.0862", dg:9801062},
+  {img:"03.jpg", nome:"Marinho", titulo:"Eu Sou Assim", ano:"1975", fmt:'7"', grav:"Copacabana", cod:"CS-1650", dg:9350279},
+  {img:"04.jpg", nome:"Nunes", titulo:"Nunes e a Banda Ultraleve", ano:"1989", fmt:'12"', grav:"RGE", cod:"303.6173", dg:16024370},
+  {img:"05.jpg", nome:"Pelé", titulo:"Moleque Danado", ano:"1979", fmt:'7"', grav:"Som Livre", cod:"401.6147", dg:9059767},
+  {img:"06.jpg", nome:"Sócrates", titulo:"Casa de Caboclo", ano:"1980", fmt:'12"', grav:"RCA Victor", cod:"103.0346", dg:7413142},
+  {img:"07.jpg", nome:"Escurinho", titulo:"O Lance", ano:null, fmt:'7"', grav:"LCM Discos", cod:"LCM-011", dg:16541643},
   {img:"08.jpg", nome:"Figueroa", titulo:"A Grande Atração", ano:"1975", fmt:'7"'},
-  {img:"09.jpg", nome:"Zico", titulo:"Batuquê de Praia (c/ Fagner)", ano:"1982", fmt:'7"'},
-  {img:"10.jpg", nome:"Junior", titulo:"Vibrar de Novo", ano:"1984", fmt:'12"'},
-  {img:"11.jpg", nome:"Pelé", titulo:"Tabelinha (c/ Elis Regina)", ano:"1970", fmt:'7"'},
-  {img:"12.jpg", nome:"Sócrates", titulo:"Couro de Boi", ano:"1980", fmt:'7"'},
-  {img:"13.jpg", nome:"Pelé", titulo:"Meu Mundo é uma Bola", ano:"1977", fmt:'7"'},
-  {img:"14.jpg", nome:"Junior", titulo:"Macarrão com Feijoada", ano:"1985", fmt:'7"'},
-  {img:"15.jpg", nome:"Pelé", titulo:"Pacto Moral", ano:"1989", fmt:'7"'},
-  {img:"16.jpg", nome:"Junior", titulo:"Junior", ano:"1984", fmt:'12"'},
-  {img:"17.jpg", nome:"Serginho", titulo:"Camisa 9", ano:"1983", fmt:'12"'},
-  {img:"18.jpg", nome:"Junior", titulo:"Tem Que Arrebentar!", ano:"1990", fmt:'12"'},
-  {img:"19.jpg", nome:"Raul Plassmann", titulo:"Eu Te Amo, Tu Me Amas", ano:null, fmt:'7"'},
-  {extra:true, img:"20.jpg", nome:"Garrincha", titulo:"Elza Soares - Receita de Balanço", ano:"1964", fmt:'7"'},
-  {extra:true, img:"21.jpg", nome:"Neto", titulo:"Tom Zé & Gereba", ano:"1990", fmt:'12"'},
-  {extra:true, img:"22.jpg", nome:"Falcão", titulo:"Jorge Ben - L’Ottavo Re di Roma", ano:"1983", fmt:'7"'},
-  {extra:true, img:"23.png", nome:"Pelé", titulo:"Wilson Miranda - Obrigado Pelé", ano:"1971", fmt:'7"'},
-  {extra:true, img:"24.jpg", nome:"Rivelino", titulo:"O Canto Paracambi do Curió", ano:null, fmt:'7"'},
-  {extra:true, img:"25.jpg", nome:"Tostão", titulo:"Milton Nascimento - Trilha do filme Tostão, a Fera de Ouro", ano:"1970", fmt:'12"'},
-  {extra:true, img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"'},
+  {img:"09.jpg", nome:"Zico", titulo:"Batuquê de Praia (c/ Fagner)", ano:"1982", fmt:'7"', grav:"CBS", cod:"43.092", dg:5781908},
+  {img:"10.jpg", nome:"Junior", titulo:"Vibrar de Novo", ano:"1984", fmt:'12"', grav:"Odeon", cod:"31C 052 420343Z", dg:5774791},
+  {img:"11.jpg", nome:"Pelé", titulo:"Tabelinha (c/ Elis Regina)", ano:"1970", fmt:'7"', grav:"Philips", cod:"365.291 PB", dg:8394538},
+  {img:"12.jpg", nome:"Sócrates", titulo:"Couro de Boi", ano:"1980", fmt:'7"', grav:"RCA Victor", cod:"102.0295", dg:23092799},
+  {img:"13.jpg", nome:"Pelé", titulo:"Meu Mundo é uma Bola", ano:"1977", fmt:'7"', grav:"Atlantic", cod:"ATL 11023", dg:12176552},
+  {img:"14.jpg", nome:"Junior", titulo:"Macarrão com Feijoada", ano:"1985", fmt:'7"', grav:"Odeon", cod:"9951 972", dg:3242542},
+  {img:"15.jpg", nome:"Pelé", titulo:"Pacto Moral", ano:"1989", fmt:'7"', grav:"Som Livre", cod:"400.0001", dg:27856164},
+  {img:"16.jpg", nome:"Junior", titulo:"Junior", ano:"1984", fmt:'12"', grav:"RCA Victor", cod:"103.0565", dg:12575098},
+  {img:"17.jpg", nome:"Serginho", titulo:"Camisa 9", ano:"1983", fmt:'12"', grav:"Independente", cod:"803.024", dg:27295725},
+  {img:"18.jpg", nome:"Junior", titulo:"Tem Que Arrebentar!", ano:"1990", fmt:'12"', grav:"EMI", cod:"064 794144 1", dg:10667142},
+  {img:"19.jpg", nome:"Raul Plassmann", titulo:"Eu Te Amo, Tu Me Amas", ano:null, fmt:'7"', grav:"Bemol", cod:"BMCS-625", dg:38738466},
+  {extra:true, img:"20.jpg", nome:"Garrincha", titulo:"Elza Soares - Receita de Balanço", ano:"1964", fmt:'7"', grav:"Odeon", cod:"7B-066", dg:13551006},
+  {extra:true, img:"21.jpg", nome:"Neto", titulo:"Tom Zé & Gereba", ano:"1990", fmt:'12"', grav:"Independente", cod:"521.404.183", dg:5677470},
+  {extra:true, img:"22.jpg", nome:"Falcão", titulo:"Jorge Ben - L’Ottavo Re di Roma", ano:"1983", fmt:'7"', grav:"CGD", cod:"CGD 10462", dg:2792897},
+  {extra:true, img:"23.png", nome:"Pelé", titulo:"Wilson Miranda - Obrigado Pelé", ano:"1971", fmt:'7"', grav:"RCA Victor", cod:"LC-6703", dg:26046187},
+  {extra:true, img:"24.jpg", nome:"Rivelino", titulo:"O Canto Paracambi do Curió", ano:null, fmt:'7"', grav:"Tapecar", cod:"CS-CURIÓ-001", dg:21367144},
+  {extra:true, img:"25.jpg", nome:"Tostão", titulo:"Milton Nascimento - Trilha do filme Tostão, a Fera de Ouro", ano:"1970", fmt:'12"', grav:"Odeon", cod:"7BD-1202", dg:4266399},
+  {extra:true, img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"', grav:"Mantra Records", cod:"MAN 818", dg:5552573},
 ];
 
-const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all"};
+const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all", grav:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
@@ -268,6 +275,7 @@ DISCOS.forEach(d => {
       <div class="disco-meta"><span class="disco-ano">${d.ano || "ano desconhecido"}</span><span class="disco-fmt">${fmtTxt(d.fmt)}</span></div>
       <p class="disco-jog">${esc(d.nome)}</p>
       <p class="disco-tit">${esc(d.titulo)}</p>
+      ${d.grav ? `<p class="disco-sel">${esc(d.grav)} · <a href="https://www.discogs.com/release/${d.dg}" target="_blank" rel="noopener" title="Ver no Discogs">${esc(d.cod)}</a></p>` : ""}
     </figcaption></figure>`;
   d.el = li;
   (d.extra ? $("#grid-extra") : $("#grid-main")).appendChild(li);
@@ -309,6 +317,20 @@ Object.keys(anos)
     o.value = a; o.textContent = `${rot} (${anos[a]})`;
     o.dataset.nome = rot; o.dataset.n = anos[a];
     $("#f-ano").appendChild(o);
+  });
+
+// combo de gravadoras: em ordem alfabética; discos sem gravadora ficam no fim
+const gravDe = d => d.grav || "sem";
+const gravs = {};
+DISCOS.forEach(d => { gravs[gravDe(d)] = (gravs[gravDe(d)] || 0) + 1; });
+Object.keys(gravs)
+  .sort((a, b) => (a === "sem") - (b === "sem") || a.localeCompare(b, "pt-BR"))
+  .forEach(g => {
+    const o = document.createElement("option");
+    const rot = g === "sem" ? "Sem gravadora" : g;
+    o.value = g; o.textContent = `${rot} (${gravs[g]})`;
+    o.dataset.nome = rot; o.dataset.n = gravs[g];
+    $("#f-grav").appendChild(o);
   });
 
 // combo do computador, no estilo do brstamps (no celular fica o select nativo)
@@ -387,7 +409,7 @@ function combo(sel) {
   });
 }
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  combo($("#f-ord")); combo($("#f-ano")); combo($("#f-fmt")); combo($("#f-pl"));
+  combo($("#f-ord")); combo($("#f-ano")); combo($("#f-fmt")); combo($("#f-pl")); combo($("#f-grav"));
   document.addEventListener("click", e => { if (aberto && !aberto.label.contains(e.target)) fecha(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") fecha(true); });
 }
@@ -403,7 +425,7 @@ function apply() {
   [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0, nMain = 0, nExtra = 0;
   DISCOS.forEach(d => {
-    const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl);
+    const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl) && (state.grav === "all" || gravDe(d) === state.grav);
     d.el.hidden = !ok;
     if (ok) { n++; d.extra ? nExtra++ : nMain++; }
   });
@@ -416,12 +438,14 @@ function apply() {
   $("#f-ano").value = state.ano;
   $("#f-fmt").value = state.fmt;
   $("#f-pl").value = state.pl;
+  $("#f-grav").value = state.grav;
   syncs.forEach(f => f());
   const q = new URLSearchParams();
   if (state.ord !== "antigo") q.set("ordem", state.ord);
   if (state.ano !== "all") q.set("ano", state.ano);
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
   if (state.pl !== "all") q.set("jogador", state.pl);
+  if (state.grav !== "all") q.set("gravadora", state.grav);
   history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
 }
 
@@ -429,6 +453,7 @@ $("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(
 $("#f-pl").addEventListener("change", e => { state.pl = e.target.value; apply(); });
 $("#f-ord").addEventListener("change", e => { state.ord = e.target.value; apply(); });
 $("#f-ano").addEventListener("change", e => { state.ano = e.target.value; apply(); });
+$("#f-grav").addEventListener("change", e => { state.grav = e.target.value; apply(); });
 
 // filtros vindos da URL (?formato=7&jogador=Junior)
 const qs = new URLSearchParams(location.search);
@@ -436,6 +461,7 @@ if (ORDENS[qs.get("ordem")]) state.ord = qs.get("ordem");
 if (qs.get("ano") && anos[qs.get("ano")]) state.ano = qs.get("ano");
 if (fmts[qs.get("formato") + '"']) state.fmt = qs.get("formato") + '"';
 if (qs.get("jogador") && tally[qs.get("jogador")]) state.pl = qs.get("jogador");
+if (qs.get("gravadora") && gravs[qs.get("gravadora")]) state.grav = qs.get("gravadora");
 apply();
 
 // tema claro/escuro
