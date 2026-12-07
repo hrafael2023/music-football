@@ -175,7 +175,7 @@ button{font:inherit;color:inherit}
       <h1>Música &amp;<br>Futebol</h1>
       <p class="sub">Discos lançados por jogadores brasileiros, e os discos em que artistas homenageiam craques ou gravam músicas compostas por eles.</p>
     </div>
-    <div class="capa-num"><b id="total"></b><span>discos</span></div>
+    <div class="capa-num"><b id="total"></b><span id="total-rot">discos</span></div>
   </section>
 
   <nav class="filtros" aria-label="Filtros">
@@ -217,7 +217,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas</span>
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.10 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.11 · 07/12/2026</a>
 </div></footer>
 
 <script>
@@ -411,6 +411,8 @@ function apply() {
   $("#sec-main").hidden = !nMain;
   $("#sec-extra").hidden = !nExtra;
   $("#empty").hidden = n > 0;
+  $("#total").textContent = n;
+  $("#total-rot").textContent = n === 1 ? "disco" : "discos";
   $("#f-ord").value = state.ord;
   $("#f-ano").value = state.ano;
   $("#f-fmt").value = state.fmt;
