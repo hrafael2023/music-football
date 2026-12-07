@@ -6,16 +6,17 @@ Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriaçã
 - `index.html` — página única, sem dependências. Os discos ficam na lista `DISCOS` dentro do script.
 - `covers/` — capas dos discos.
 
-Filtros por formato (Todos, 7", 12") e por jogador; a seleção fica na URL (ex.: `?formato=12&jogador=Junior`).
+Filtros por ano, formato (Todos, 7", 12") e jogador; a seleção fica na URL (ex.: `?ano=1984&formato=12&jogador=Junior`).
 
 Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `DISCOS`.
 
 ## Versões
 
-A versão aparece no rodapé (`v2.1 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.2 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.2 | 07/12/2026 | Filtro Ano (primeiro da linha); sai o "Resultado" da linha de filtros |
 | v2.1 | 07/12/2026 | Filtros com o combo do brstamps: painel com lista, busca "Filtrar…" e × para limpar |
 | v2.0 | 07/12/2026 | Novo visual com o design system do brstamps.org (DM Sans, grade com fios, título em gradiente) |
 | v1.6 | 30/11/2026 | Pelé: "Wilson Miranda - Obrigado Pelé" (artista - título) |

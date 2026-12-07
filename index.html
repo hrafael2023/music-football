@@ -69,7 +69,7 @@ button{font:inherit;color:inherit}
 
 /* filtros: caixas com rótulo em versalete, como no Arquivo do brstamps */
 .filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 40px;position:sticky;top:60px;z-index:10;background:var(--paper)}
-.filtros label,.filtros .resultado{display:block;padding:10px 16px 12px;border-left:1px solid var(--line)}
+.filtros label{display:block;padding:10px 16px 12px;border-left:1px solid var(--line)}
 .filtros label:first-child{border-left:0}
 .filtros label:focus-within{background:var(--tile)}
 .filtros span.rot{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
@@ -106,13 +106,9 @@ button{font:inherit;color:inherit}
 .limpa-campo:hover{color:var(--ink);background:var(--line)}
 .com-combo.tem-valor .limpa-campo{display:grid}
 .com-combo.tem-valor .combo-botao{background-image:none}
-.resultado b{display:block;height:30px;line-height:30px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
-.limpar{border:0;background:none;padding:0;margin-left:10px;font-size:13px;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){
   .filtros{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .filtros .resultado{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:8px 16px}
-  .resultado .rot{display:none!important}
-  .resultado b{height:auto;line-height:1.4;font-size:13px;color:var(--muted)}
+  .filtros label:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
 }
 
 /* seções */
@@ -169,6 +165,9 @@ button{font:inherit;color:inherit}
   </section>
 
   <nav class="filtros" aria-label="Filtros">
+    <label><span class="rot">Ano</span>
+      <select id="f-ano"><option value="all">Todos</option></select>
+    </label>
     <label><span class="rot">Formato</span>
       <select id="f-fmt">
         <option value="all">Todos</option>
@@ -179,7 +178,6 @@ button{font:inherit;color:inherit}
     <label><span class="rot">Jogador</span>
       <select id="f-pl"><option value="all">Todos</option></select>
     </label>
-    <div class="resultado"><span class="rot">Resultado</span><b><span id="count" aria-live="polite"></span><button class="limpar" id="limpar" type="button" hidden>Limpar</button></b></div>
   </nav>
 
   <section class="secao" id="sec-main">
@@ -199,7 +197,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas</span>
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.1 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.2 · 07/12/2026</a>
 </div></footer>
 
 <script>
@@ -232,7 +230,7 @@ const DISCOS = [
   {extra:true, img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"'},
 ];
 
-const state = {fmt:"all", pl:"all"};
+const state = {ano:"all", fmt:"all", pl:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
@@ -263,6 +261,20 @@ Object.keys(tally)
     o.value = p; o.textContent = `${p} (${tally[p]})`;
     o.dataset.nome = p; o.dataset.n = tally[p];
     $("#f-pl").appendChild(o);
+  });
+
+// combo de anos: em ordem cronológica; discos sem ano ficam no fim
+const anoDe = d => d.ano || "sem";
+const anos = {};
+DISCOS.forEach(d => { anos[anoDe(d)] = (anos[anoDe(d)] || 0) + 1; });
+Object.keys(anos)
+  .sort((a, b) => (a === "sem") - (b === "sem") || a.localeCompare(b))
+  .forEach(a => {
+    const o = document.createElement("option");
+    const rot = a === "sem" ? "Sem ano" : a;
+    o.value = a; o.textContent = `${rot} (${anos[a]})`;
+    o.dataset.nome = rot; o.dataset.n = anos[a];
+    $("#f-ano").appendChild(o);
   });
 
 // combo do computador, no estilo do brstamps (no celular fica o select nativo)
@@ -341,7 +353,7 @@ function combo(sel) {
   });
 }
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  combo($("#f-fmt")); combo($("#f-pl"));
+  combo($("#f-ano")); combo($("#f-fmt")); combo($("#f-pl"));
   document.addEventListener("click", e => { if (aberto && !aberto.label.contains(e.target)) fecha(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") fecha(true); });
 }
@@ -349,19 +361,19 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
 function apply() {
   let n = 0, nMain = 0, nExtra = 0;
   DISCOS.forEach(d => {
-    const ok = (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl);
+    const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl);
     d.el.hidden = !ok;
     if (ok) { n++; d.extra ? nExtra++ : nMain++; }
   });
   $("#sec-main").hidden = !nMain;
   $("#sec-extra").hidden = !nExtra;
   $("#empty").hidden = n > 0;
-  $("#count").textContent = n === 1 ? "1 disco" : `${n} discos`;
-  $("#limpar").hidden = state.fmt === "all" && state.pl === "all";
+  $("#f-ano").value = state.ano;
   $("#f-fmt").value = state.fmt;
   $("#f-pl").value = state.pl;
   syncs.forEach(f => f());
   const q = new URLSearchParams();
+  if (state.ano !== "all") q.set("ano", state.ano);
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
   if (state.pl !== "all") q.set("jogador", state.pl);
   history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
@@ -369,10 +381,11 @@ function apply() {
 
 $("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(); });
 $("#f-pl").addEventListener("change", e => { state.pl = e.target.value; apply(); });
-$("#limpar").addEventListener("click", () => { state.fmt = "all"; state.pl = "all"; apply(); });
+$("#f-ano").addEventListener("change", e => { state.ano = e.target.value; apply(); });
 
 // filtros vindos da URL (?formato=7&jogador=Junior)
 const qs = new URLSearchParams(location.search);
+if (qs.get("ano") && anos[qs.get("ano")]) state.ano = qs.get("ano");
 if (["7", "12"].includes(qs.get("formato"))) state.fmt = qs.get("formato") + '"';
 if (qs.get("jogador") && tally[qs.get("jogador")]) state.pl = qs.get("jogador");
 apply();
