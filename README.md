@@ -14,10 +14,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.14 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.15 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.15 | 07/12/2026 | Título "Música & Futebol Brasileiro" |
 | v2.14 | 07/12/2026 | Código do disco sem link |
 | v2.13 | 07/12/2026 | Gravadora e código de cada disco (com link para o Discogs) e filtro Gravadora |
 | v2.12 | 07/12/2026 | Rodapé só com a versão e a data |
