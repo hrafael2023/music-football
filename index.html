@@ -15,7 +15,7 @@
 :root{
   --ink:#16201e;--ink-2:#3a4542;--muted:#6d7673;--line:#e2e5e1;
   --paper:#ffffff;--tile:#f3f4f1;--accent:#0e6b4f;
-  --topo:rgba(255,255,255,.92);--sombra:rgba(20,30,25,.18);--sombra-hover:rgba(20,30,25,.26);
+  --topo:rgba(255,255,255,.92);--sombra-painel:rgba(0,0,0,.08);--sombra:rgba(20,30,25,.18);--sombra-hover:rgba(20,30,25,.26);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --max:1360px;--gutter:clamp(16px,3vw,32px);
   --font:"DM Sans","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
@@ -24,13 +24,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --ink:#e9ecea;--ink-2:#c3cac7;--muted:#8e9894;--line:#2b3330;
   --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
-  --topo:rgba(17,23,21,.9);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
+  --topo:rgba(17,23,21,.9);--sombra-painel:rgba(0,0,0,.45);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --ink:#e9ecea;--ink-2:#c3cac7;--muted:#8e9894;--line:#2b3330;
   --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
-  --topo:rgba(17,23,21,.9);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
+  --topo:rgba(17,23,21,.9);--sombra-painel:rgba(0,0,0,.45);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   color-scheme:dark}
 
@@ -78,6 +78,34 @@ button{font:inherit;color:inherit}
   -webkit-appearance:none;appearance:none;background:transparent no-repeat right 4px center/14px var(--seta)}
 .filtros select:focus{outline:none}
 .filtros select option{background:var(--paper);color:var(--ink)}
+/* combo do computador (como no brstamps): botão + painel com lista; o select fica escondido e guarda o valor */
+.filtros label.com-combo{position:relative}
+.filtros label.aberto{background:var(--tile)}
+.com-combo select{display:none}
+.combo-botao{display:block;width:100%;height:30px;padding:0 24px 0 0;border:0;border-radius:0;text-align:left;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:transparent no-repeat right 4px center/14px var(--seta)}
+.combo-botao:focus{outline:none}
+.combo-botao:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.combo-painel{position:absolute;z-index:30;top:100%;left:-1px;width:max(calc(100% + 2px),260px);padding:8px;
+  background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px var(--sombra-painel);cursor:default}
+.combo-filtro{width:100%;height:34px;margin-bottom:6px;padding:0 12px;border:1px solid var(--line);border-radius:0;
+  font:inherit;font-size:13px;color:var(--ink);background:var(--paper);-webkit-appearance:none;appearance:none}
+.combo-filtro:focus{outline:none;border-color:var(--ink)}
+.combo-filtro::placeholder{color:var(--muted)}
+.combo-lista{max-height:280px;overflow-y:auto;overscroll-behavior:contain}
+.combo-op{display:flex;justify-content:space-between;gap:12px;width:100%;padding:7px 10px;border:0;background:none;text-align:left;
+  font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.combo-op:hover,.combo-op:focus-visible{background:var(--tile);outline:none}
+.combo-op[aria-selected="true"]{font-weight:700}
+.combo-n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.combo-nada{padding:7px 10px;font-size:13px;color:var(--muted)}
+/* × para voltar a "Todos" quando há um valor (no lugar da seta) */
+.limpa-campo{position:absolute;right:12px;bottom:16px;z-index:1;width:22px;height:22px;padding:0;border:0;border-radius:50%;
+  background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:none;place-items:center}
+.limpa-campo:hover{color:var(--ink);background:var(--line)}
+.com-combo.tem-valor .limpa-campo{display:grid}
+.com-combo.tem-valor .combo-botao{background-image:none}
 .resultado b{display:block;height:30px;line-height:30px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
 .limpar{border:0;background:none;padding:0;margin-left:10px;font-size:13px;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){
@@ -171,7 +199,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas</span>
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.0 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.1 · 07/12/2026</a>
 </div></footer>
 
 <script>
@@ -233,8 +261,90 @@ Object.keys(tally)
   .forEach(p => {
     const o = document.createElement("option");
     o.value = p; o.textContent = `${p} (${tally[p]})`;
+    o.dataset.nome = p; o.dataset.n = tally[p];
     $("#f-pl").appendChild(o);
   });
+
+// combo do computador, no estilo do brstamps (no celular fica o select nativo)
+const syncs = [];
+let aberto = null;
+function fecha(foco) {
+  if (!aberto) return;
+  const a = aberto; aberto = null;
+  a.painel.hidden = true; a.label.classList.remove("aberto");
+  a.botao.setAttribute("aria-expanded", "false");
+  if (foco) a.botao.focus();
+}
+function combo(sel) {
+  const label = sel.closest("label");
+  label.classList.add("com-combo");
+  const nome = label.querySelector(".rot").textContent;
+  const botao = document.createElement("button");
+  botao.type = "button"; botao.className = "combo-botao";
+  botao.setAttribute("aria-haspopup", "listbox"); botao.setAttribute("aria-expanded", "false");
+  const limpa = document.createElement("button");
+  limpa.type = "button"; limpa.className = "limpa-campo"; limpa.textContent = "×";
+  limpa.setAttribute("aria-label", `Limpar ${nome.toLowerCase()}`);
+  const painel = document.createElement("div");
+  painel.className = "combo-painel"; painel.hidden = true;
+  const muitas = sel.options.length > 8;
+  painel.innerHTML = (muitas ? `<input type="search" class="combo-filtro" placeholder="Filtrar…" aria-label="Filtrar ${nome.toLowerCase()}" autocomplete="off">` : "")
+    + `<div class="combo-lista" role="listbox" aria-label="${nome}"></div>`;
+  const lista = painel.querySelector(".combo-lista");
+  const filtro = painel.querySelector(".combo-filtro");
+  [...sel.options].forEach(o => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "combo-op"; b.setAttribute("role", "option"); b.dataset.valor = o.value;
+    b.innerHTML = `<span>${esc(o.dataset.nome || o.textContent)}</span>${o.dataset.n ? `<span class="combo-n">${o.dataset.n}</span>` : ""}`;
+    lista.appendChild(b);
+  });
+  const nada = document.createElement("div");
+  nada.className = "combo-nada"; nada.textContent = "Nenhum resultado"; nada.hidden = true;
+  lista.appendChild(nada);
+  label.append(botao, limpa, painel);
+  const ops = () => [...lista.querySelectorAll(".combo-op:not([hidden])")];
+  const escolhe = v => { sel.value = v; sel.dispatchEvent(new Event("change")); fecha(true); };
+  const me = {label, botao, painel};
+  function abre() {
+    fecha(false); aberto = me;
+    painel.hidden = false; label.classList.add("aberto"); botao.setAttribute("aria-expanded", "true");
+    if (filtro) { filtro.value = ""; filtra(); filtro.focus(); }
+    else (lista.querySelector('[aria-selected="true"]') || ops()[0]).focus();
+  }
+  function filtra() {
+    const q = filtro.value.trim().toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{M}/gu, "");
+    let n = 0;
+    lista.querySelectorAll(".combo-op").forEach(b => {
+      const t = b.textContent.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{M}/gu, "");
+      b.hidden = q && !t.includes(q); if (!b.hidden) n++;
+    });
+    nada.hidden = n > 0;
+  }
+  // o label não deve repassar cliques do painel para o botão
+  label.addEventListener("click", e => { if (!e.target.closest(".combo-botao")) e.preventDefault(); });
+  botao.addEventListener("click", () => aberto === me ? fecha(false) : abre());
+  limpa.addEventListener("click", () => escolhe("all"));
+  lista.addEventListener("click", e => { const b = e.target.closest(".combo-op"); if (b) escolhe(b.dataset.valor); });
+  if (filtro) filtro.addEventListener("input", filtra);
+  painel.addEventListener("keydown", e => {
+    const l = ops(), i = l.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); (l[i + 1] || l[0])?.focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); i <= 0 ? (filtro || l[l.length - 1]).focus() : l[i - 1].focus(); }
+    else if (e.key === "Enter" && e.target === filtro && l.length) { e.preventDefault(); escolhe(l[0].dataset.valor); }
+  });
+  botao.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); abre(); } });
+  syncs.push(() => {
+    const o = sel.options[sel.selectedIndex];
+    botao.textContent = o.dataset.nome || o.textContent;
+    label.classList.toggle("tem-valor", sel.value !== "all");
+    lista.querySelectorAll(".combo-op").forEach(b => b.setAttribute("aria-selected", b.dataset.valor === sel.value));
+  });
+}
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  combo($("#f-fmt")); combo($("#f-pl"));
+  document.addEventListener("click", e => { if (aberto && !aberto.label.contains(e.target)) fecha(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fecha(true); });
+}
 
 function apply() {
   let n = 0, nMain = 0, nExtra = 0;
@@ -250,6 +360,7 @@ function apply() {
   $("#limpar").hidden = state.fmt === "all" && state.pl === "all";
   $("#f-fmt").value = state.fmt;
   $("#f-pl").value = state.pl;
+  syncs.forEach(f => f());
   const q = new URLSearchParams();
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
   if (state.pl !== "all") q.set("jogador", state.pl);
