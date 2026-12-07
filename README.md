@@ -12,12 +12,13 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.11 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.12 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
 | v2.10 | 07/12/2026 | Escala das capas: 7" a 70% e 10" a 88% do tamanho do 12" |
 | v2.11 | 07/12/2026 | O número de discos no alto à direita acompanha os filtros |
+| v2.12 | 07/12/2026 | Rodapé só com a versão e a data |
 | v2.9 | 07/12/2026 | Capas em escala pelo formato: 12" no tamanho cheio, 10" a 10/12 e 7" a 7/12 |
 | v2.8 | 07/12/2026 | Menu: "Música & Literatura" passa a ter link para o novo site |
 | v2.7 | 07/12/2026 | "26 discos no arquivo" vira "26 discos" |
