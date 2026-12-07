@@ -1,7 +1,7 @@
 # Música & Futebol
 
 Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriação do antigo Google Sites
-(sites.google.com/view/musicaefutebol), no visual do projeto *Design & Futebol*.
+(sites.google.com/view/musicaefutebol), com o visual baseado no design system do [brstamps.org](https://brstamps.org/).
 
 - `index.html` — página única, sem dependências. Os discos ficam na lista `DISCOS` dentro do script.
 - `covers/` — capas dos discos.
@@ -12,10 +12,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v1.6 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.0 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.0 | 07/12/2026 | Novo visual com o design system do brstamps.org (DM Sans, grade com fios, título em gradiente) |
 | v1.6 | 30/11/2026 | Pelé: "Wilson Miranda - Obrigado Pelé" (artista - título) |
 | v1.5 | 30/11/2026 | Textos dos discos extras: jogador em destaque, artista e título abaixo |
 | v1.4 | 30/11/2026 | Versão no rodapé |

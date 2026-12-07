@@ -6,111 +6,175 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Música &amp; Futebol</title>
 <meta name="description" content="Discos de 7&quot; e 12&quot; lançados por jogadores de futebol brasileiros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
 <style>
+/* Música & Futebol — visual baseado no design system do brstamps.org:
+   branco, fios finos, DM Sans; o peso visual fica com a capa. */
 :root{
-  --bg:#FFFFFF;--ink:#000000;--ink-2:#3C3C3C;--ink-3:#8C8C8C;
-  --line:rgba(0,0,0,.14);--line-2:#000000;--on:rgba(0,0,0,.04);--plate:#F1F1F1;
-  --grot:"Helvetica Neue",Helvetica,"Nimbus Sans","Arial Nova",Arial,sans-serif;
+  --ink:#16201e;--ink-2:#3a4542;--muted:#6d7673;--line:#e2e5e1;
+  --paper:#ffffff;--tile:#f3f4f1;--accent:#0e6b4f;
+  --topo:rgba(255,255,255,.92);--sombra:rgba(20,30,25,.18);--sombra-hover:rgba(20,30,25,.26);
+  --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --max:1360px;--gutter:clamp(16px,3vw,32px);
+  --font:"DM Sans","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000;--ink:#FFFFFF;--ink-2:#C8C8C8;--ink-3:#7A7A7A;
-  --line:rgba(255,255,255,.18);--line-2:#FFFFFF;--on:rgba(255,255,255,.06);--plate:#1B1B1B;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#000000;--ink:#FFFFFF;--ink-2:#C8C8C8;--ink-3:#7A7A7A;
-  --line:rgba(255,255,255,.18);--line-2:#FFFFFF;--on:rgba(255,255,255,.06);--plate:#1B1B1B;color-scheme:dark}
+  --ink:#e9ecea;--ink-2:#c3cac7;--muted:#8e9894;--line:#2b3330;
+  --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
+  --topo:rgba(17,23,21,.9);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
+  --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#e9ecea;--ink-2:#c3cac7;--muted:#8e9894;--line:#2b3330;
+  --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
+  --topo:rgba(17,23,21,.9);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
+  --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  color-scheme:dark}
+
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--grot);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1320px;margin:0 auto;padding:clamp(14px,3vw,36px) clamp(16px,4vw,40px) 40px}
-button{font:inherit;color:inherit;cursor:pointer}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 
-header{border-bottom:1px solid var(--line-2);padding-bottom:20px}
-header h1{font-weight:700;font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1;letter-spacing:-.035em;margin:0;padding-bottom:.06em}
-header p{font-size:clamp(calc(1.05rem - 2pt),calc(1.6vw - 2pt),calc(1.35rem - 2pt));line-height:1.3;letter-spacing:-.01em;max-width:40ch;margin:18px 0 0}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--topo);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topo .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca svg{width:28px;height:28px;flex:none}
+.marca-nome{font-weight:700;font-size:19px;letter-spacing:-.03em}
+.tema-btn{margin-left:auto;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.tema-btn:hover{border-color:var(--ink)}
+.tema-btn svg{width:18px;height:18px;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.tema-btn[aria-pressed="true"] svg{transform:rotate(180deg)}
 
-.filters{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 calc(-1 * clamp(16px,4vw,40px)) 28px;padding:12px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
-.fsel{display:flex;align-items:center;gap:12px}
-.flabel{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.fsel select{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:4px 26px 4px 0;min-width:120px;cursor:pointer;-webkit-appearance:none;appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
-  background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
-.fsel select:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
-.fsel select option{color:#000;background:#fff}
-.count{margin-left:auto;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+/* capa */
+.capa{border:1px solid var(--line);margin-top:16px;padding:clamp(28px,5vw,56px) clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+.rotulo{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.capa h1{margin:0;font-weight:700;line-height:.9;font-size:clamp(44px,7vw,96px);letter-spacing:-.045em;
+  width:fit-content;max-width:100%;padding-bottom:.08em;
+  background:linear-gradient(90deg,#009c3b 0%,#6dbb1e 50%,#f2c200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.capa p.sub{margin:16px 0 0;color:var(--ink-2);font-size:17px;max-width:46ch}
+.capa-num{text-align:right}
+.capa-num b{display:block;font-size:clamp(40px,5vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.capa-num span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+@media (max-width:640px){.capa{grid-template-columns:minmax(0,1fr)}.capa-num{text-align:left}}
 
-.sec h2{font-weight:700;font-size:1.4rem;letter-spacing:-.02em;margin:0}
-.sec p.sub{margin:2px 0 20px;color:var(--ink-3);font-size:14px}
-.sec+.sec{margin-top:64px}
-.sec[hidden]{display:none}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
-@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}}
-@media (max-width:420px){.grid{grid-template-columns:1fr;gap:36px}}
+/* filtros: caixas com rótulo em versalete, como no Arquivo do brstamps */
+.filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 40px;position:sticky;top:60px;z-index:10;background:var(--paper)}
+.filtros label,.filtros .resultado{display:block;padding:10px 16px 12px;border-left:1px solid var(--line)}
+.filtros label:first-child{border-left:0}
+.filtros label:focus-within{background:var(--tile)}
+.filtros span.rot{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.filtros select{width:100%;height:30px;padding:0 24px 0 0;border:0;border-radius:0;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:500;color:var(--ink);
+  -webkit-appearance:none;appearance:none;background:transparent no-repeat right 4px center/14px var(--seta)}
+.filtros select:focus{outline:none}
+.filtros select option{background:var(--paper);color:var(--ink)}
+.resultado b{display:block;height:30px;line-height:30px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.limpar{border:0;background:none;padding:0;margin-left:10px;font-size:13px;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .filtros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filtros .resultado{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:8px 16px}
+  .resultado .rot{display:none!important}
+  .resultado b{height:auto;line-height:1.4;font-size:13px;color:var(--muted)}
+}
 
-figure.rec{margin:0;display:flex;flex-direction:column;gap:12px}
-figure.rec[hidden]{display:none}
-.cover{position:relative;aspect-ratio:1/1;background:var(--plate);border:1px solid var(--line);overflow:hidden;transition:border-color .2s}
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
-figure.rec:hover .cover{border-color:var(--ink-3)}
-figcaption{font-size:15px;line-height:1.3}
-figcaption b{display:block;font-weight:700}
-figcaption span{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+/* seções */
+.secao{margin:0 0 64px}
+.secao h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.secao p.desc{margin:4px 0 14px;font-size:14px;color:var(--ink-2)}
 
-.empty{color:var(--ink-3);padding:40px 0}
-.empty[hidden]{display:none}
+/* grade com fios: 3 colunas no computador */
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin:0;padding:0;list-style:none}
+.grade>li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+@media (max-width:800px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line-2);padding-top:16px;margin-top:64px;font-size:13px}
-.ver{color:var(--ink-3);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.disco{display:flex;flex-direction:column;height:100%;margin:0}
+.disco-img{position:relative;display:block;aspect-ratio:1/1;background:var(--paper);transition:background .25s ease}
+.disco-img img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;
+  filter:drop-shadow(0 8px 16px var(--sombra));transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.disco:hover .disco-img{background:var(--tile)}
+.disco:hover .disco-img img{transform:scale(1.04);filter:drop-shadow(0 12px 22px var(--sombra-hover))}
+.disco-info{border-top:1px solid var(--line);padding:16px 18px 20px;display:grid;gap:6px}
+.disco-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.disco-ano{font-family:var(--mono);color:var(--ink-2)}
+.disco-fmt{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;font-weight:600}
+.disco-jog{margin:0;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.disco-tit{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+@media (max-width:520px){.disco-info{padding:12px 12px 16px}.disco-jog{font-size:15px}}
+
+.vazio{border:1px solid var(--line);padding:40px 24px;color:var(--muted);margin:0 0 64px}
+
+/* rodapé */
+.rodape{border-top:1px solid var(--line);margin-top:24px}
+.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:24px;padding-bottom:40px;font-size:13px;color:var(--muted)}
+.ver{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:12px}
 .ver:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.theme-tg{width:32px;height:32px;border:1px solid var(--ink);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
-.theme-tg:hover{background:var(--on)}
-.theme-tg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.theme-tg svg{transition:transform .4s cubic-bezier(.4,0,.2,1)}
-.theme-tg[aria-pressed="true"] svg{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Música &amp; Futebol</h1>
-    <p>Discos de 7” e 12” lançados por jogadores brasileiros, e os discos em que artistas homenageiam craques ou gravam músicas compostas por eles.</p>
-  </header>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="./" aria-label="Música &amp; Futebol, início">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="var(--paper)" stroke-width=".8" opacity=".5"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="var(--paper)" stroke-width=".8" opacity=".5"/><circle cx="16" cy="16" r="4.5" fill="#f2c200"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/></svg>
+    <span class="marca-nome">Música &amp; Futebol</span>
+  </a>
+  <button class="tema-btn" type="button" aria-pressed="false" aria-label="Alternar modo claro e escuro" title="Modo claro/escuro (C)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+</div></header>
 
-  <nav class="filters" aria-label="Filtros">
-    <label class="fsel"><span class="flabel">Formato</span>
+<main class="wrap">
+  <section class="capa">
+    <div>
+      <p class="rotulo">Discos de 7” e 12”</p>
+      <h1>Música &amp;<br>Futebol</h1>
+      <p class="sub">Discos lançados por jogadores brasileiros, e os discos em que artistas homenageiam craques ou gravam músicas compostas por eles.</p>
+    </div>
+    <div class="capa-num"><b id="total"></b><span>discos no arquivo</span></div>
+  </section>
+
+  <nav class="filtros" aria-label="Filtros">
+    <label><span class="rot">Formato</span>
       <select id="f-fmt">
         <option value="all">Todos</option>
         <option value='7"'>7”</option>
         <option value='12"'>12”</option>
       </select>
     </label>
-    <label class="fsel"><span class="flabel">Jogador</span>
+    <label><span class="rot">Jogador</span>
       <select id="f-pl"><option value="all">Todos</option></select>
     </label>
-    <span class="count" id="count" aria-live="polite"></span>
+    <div class="resultado"><span class="rot">Resultado</span><b><span id="count" aria-live="polite"></span><button class="limpar" id="limpar" type="button" hidden>Limpar</button></b></div>
   </nav>
 
-  <section class="sec" id="sec-main">
+  <section class="secao" id="sec-main">
     <h2>Discos dos jogadores</h2>
-    <p class="sub">Lançados por jogadores brasileiros</p>
-    <div class="grid" id="grid-main"></div>
+    <p class="desc">Lançados por jogadores brasileiros</p>
+    <ul class="grade" id="grid-main"></ul>
   </section>
 
-  <section class="sec" id="sec-extra">
+  <section class="secao" id="sec-extra">
     <h2>Extras</h2>
-    <p class="sub">Artistas que homenageiam ou cantam músicas compostas por jogadores brasileiros</p>
-    <div class="grid" id="grid-extra"></div>
+    <p class="desc">Artistas que homenageiam ou cantam músicas compostas por jogadores brasileiros</p>
+    <ul class="grade" id="grid-extra"></ul>
   </section>
 
-  <p class="empty" id="empty" hidden>Nenhum disco com esses filtros.</p>
+  <p class="vazio" id="empty" hidden>Nenhum disco com esses filtros.</p>
+</main>
 
-  <footer>
-    <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas · <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v1.6 · 30/11/2026</a></span>
-    <button class="theme-tg" type="button" title="Modo claro/escuro (C)" aria-pressed="false" aria-label="Alternar modo claro e escuro"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
-  </footer>
-</div>
+<footer class="rodape"><div class="wrap">
+  <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas</span>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.0 · 07/12/2026</a>
+</div></footer>
 
 <script>
-// nome: como aparece no disco · jogador: usado no filtro (null = sem jogador definido)
 const DISCOS = [
   {img:"01.jpg", nome:"Jairzinho", titulo:"Jair da Bola", ano:"1971", fmt:'7"'},
   {img:"02.jpg", nome:"Junior", titulo:"Voa Canarinho", ano:"1982", fmt:'7"'},
@@ -139,26 +203,31 @@ const DISCOS = [
   {extra:true, img:"25.jpg", nome:"Tostão", titulo:"Milton Nascimento - Trilha do filme Tostão, a Fera de Ouro", ano:"1970", fmt:'12"'},
   {extra:true, img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"'},
 ];
-DISCOS.forEach(d => { if (!("jogador" in d)) d.jogador = d.nome; });
 
 const state = {fmt:"all", pl:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtTxt = f => f.replace('"', "”");
 
-// cards
+$("#total").textContent = DISCOS.length;
+
+// cartões
 DISCOS.forEach(d => {
-  const fig = document.createElement("figure");
-  fig.className = "rec";
-  const quem = d.jogador && d.jogador !== d.nome ? `${d.nome} · homenagem a ${d.jogador}` : d.nome;
-  fig.innerHTML = `<div class="cover"><img src="covers/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy"></div>
-    <figcaption><b>${esc(quem)}</b>${esc(d.titulo)}<span>${d.ano || "ano desconhecido"} · ${d.fmt.replace('"', "”")}</span></figcaption>`;
-  d.el = fig;
-  (d.extra ? $("#grid-extra") : $("#grid-main")).appendChild(fig);
+  const li = document.createElement("li");
+  li.innerHTML = `<figure class="disco">
+    <div class="disco-img"><img src="covers/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy"></div>
+    <figcaption class="disco-info">
+      <div class="disco-meta"><span class="disco-ano">${d.ano || "ano desconhecido"}</span><span class="disco-fmt">${fmtTxt(d.fmt)}</span></div>
+      <p class="disco-jog">${esc(d.nome)}</p>
+      <p class="disco-tit">${esc(d.titulo)}</p>
+    </figcaption></figure>`;
+  d.el = li;
+  (d.extra ? $("#grid-extra") : $("#grid-main")).appendChild(li);
 });
 
-// botões de jogador: ordenados por número de discos, depois nome
+// combo de jogadores: por número de discos, depois nome
 const tally = {};
-DISCOS.forEach(d => { if (d.jogador) tally[d.jogador] = (tally[d.jogador] || 0) + 1; });
+DISCOS.forEach(d => { tally[d.nome] = (tally[d.nome] || 0) + 1; });
 Object.keys(tally)
   .sort((a, b) => tally[b] - tally[a] || a.localeCompare(b, "pt-BR"))
   .forEach(p => {
@@ -170,7 +239,7 @@ Object.keys(tally)
 function apply() {
   let n = 0, nMain = 0, nExtra = 0;
   DISCOS.forEach(d => {
-    const ok = (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.jogador === state.pl);
+    const ok = (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl);
     d.el.hidden = !ok;
     if (ok) { n++; d.extra ? nExtra++ : nMain++; }
   });
@@ -178,6 +247,7 @@ function apply() {
   $("#sec-extra").hidden = !nExtra;
   $("#empty").hidden = n > 0;
   $("#count").textContent = n === 1 ? "1 disco" : `${n} discos`;
+  $("#limpar").hidden = state.fmt === "all" && state.pl === "all";
   $("#f-fmt").value = state.fmt;
   $("#f-pl").value = state.pl;
   const q = new URLSearchParams();
@@ -188,6 +258,7 @@ function apply() {
 
 $("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(); });
 $("#f-pl").addEventListener("change", e => { state.pl = e.target.value; apply(); });
+$("#limpar").addEventListener("click", () => { state.fmt = "all"; state.pl = "all"; apply(); });
 
 // filtros vindos da URL (?formato=7&jogador=Junior)
 const qs = new URLSearchParams(location.search);
@@ -195,8 +266,8 @@ if (["7", "12"].includes(qs.get("formato"))) state.fmt = qs.get("formato") + '"'
 if (qs.get("jogador") && tally[qs.get("jogador")]) state.pl = qs.get("jogador");
 apply();
 
-// tema
-const tg = $(".theme-tg");
+// tema claro/escuro
+const tg = $(".tema-btn");
 const isDark = () => (document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
 const syncTg = () => tg.setAttribute("aria-pressed", isDark());
 function toggleTheme() {
@@ -206,7 +277,7 @@ function toggleTheme() {
   syncTg();
 }
 tg.addEventListener("click", toggleTheme);
-addEventListener("keydown", e => { if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) toggleTheme(); });
+addEventListener("keydown", e => { if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) toggleTheme(); });
 syncTg();
 </script>
 </body>
