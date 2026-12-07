@@ -136,7 +136,8 @@ button{font:inherit;color:inherit}
 
 .disco{display:flex;flex-direction:column;height:100%;margin:0}
 .disco-img{position:relative;display:block;aspect-ratio:1/1;background:var(--paper);transition:background .25s ease}
-.disco-img img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;
+/* escala real: 12" ocupa 82% da célula; 10" e 7" ficam proporcionalmente menores (--esc = polegadas / 12) */
+.disco-img img{position:absolute;inset:0;margin:auto;width:calc(82% * var(--esc,1));height:calc(82% * var(--esc,1));object-fit:contain;
   filter:drop-shadow(0 8px 16px var(--sombra));transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s ease}
 .disco:hover .disco-img{background:var(--tile)}
 .disco:hover .disco-img img{transform:scale(1.04);filter:drop-shadow(0 12px 22px var(--sombra-hover))}
@@ -184,8 +185,6 @@ button{font:inherit;color:inherit}
     <label><span class="rot">Formato</span>
       <select id="f-fmt">
         <option value="all">Todos</option>
-        <option value='7"'>7”</option>
-        <option value='12"'>12”</option>
       </select>
     </label>
     <label><span class="rot">Jogador</span>
@@ -218,7 +217,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas</span>
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.8 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.9 · 07/12/2026</a>
 </div></footer>
 
 <script>
@@ -261,6 +260,7 @@ $("#total").textContent = DISCOS.length;
 // cartões
 DISCOS.forEach(d => {
   const li = document.createElement("li");
+  li.style.setProperty("--esc", (parseInt(d.fmt) / 12).toFixed(4));
   li.innerHTML = `<figure class="disco">
     <div class="disco-img"><img src="covers/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy"></div>
     <figcaption class="disco-info">
@@ -282,6 +282,18 @@ Object.keys(tally)
     o.value = p; o.textContent = `${p} (${tally[p]})`;
     o.dataset.nome = p; o.dataset.n = tally[p];
     $("#f-pl").appendChild(o);
+  });
+
+// combo de formatos: só os que existem (7", 10", 12"), do menor para o maior
+const fmts = {};
+DISCOS.forEach(d => { fmts[d.fmt] = (fmts[d.fmt] || 0) + 1; });
+Object.keys(fmts)
+  .sort((a, b) => parseInt(a) - parseInt(b))
+  .forEach(f => {
+    const o = document.createElement("option");
+    o.value = f; o.textContent = `${fmtTxt(f)} (${fmts[f]})`;
+    o.dataset.nome = fmtTxt(f); o.dataset.n = fmts[f];
+    $("#f-fmt").appendChild(o);
   });
 
 // combo de anos: em ordem cronológica; discos sem ano ficam no fim
@@ -419,7 +431,7 @@ $("#f-ano").addEventListener("change", e => { state.ano = e.target.value; apply(
 const qs = new URLSearchParams(location.search);
 if (ORDENS[qs.get("ordem")]) state.ord = qs.get("ordem");
 if (qs.get("ano") && anos[qs.get("ano")]) state.ano = qs.get("ano");
-if (["7", "12"].includes(qs.get("formato"))) state.fmt = qs.get("formato") + '"';
+if (fmts[qs.get("formato") + '"']) state.fmt = qs.get("formato") + '"';
 if (qs.get("jogador") && tally[qs.get("jogador")]) state.pl = qs.get("jogador");
 apply();
 

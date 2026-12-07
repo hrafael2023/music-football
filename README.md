@@ -8,14 +8,15 @@ Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriaçã
 
 Filtros por ano, formato (Todos, 7", 12") e jogador; a seleção fica na URL (ex.: `?ano=1984&formato=12&jogador=Junior`). A ordem também: `?ordem=recente` ou `?ordem=alfa`.
 
-Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `DISCOS`.
+Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `DISCOS`. O formato (`fmt`) pode ser `7"`, `10"` ou `12"`; a capa é desenhada em escala (polegadas / 12) e o formato aparece sozinho no filtro.
 
 ## Versões
 
-A versão aparece no rodapé (`v2.7 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.9 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.9 | 07/12/2026 | Capas em escala pelo formato: 12" no tamanho cheio, 10" a 10/12 e 7" a 7/12 |
 | v2.8 | 07/12/2026 | Menu: "Música & Literatura" passa a ter link para o novo site |
 | v2.7 | 07/12/2026 | "26 discos no arquivo" vira "26 discos" |
 | v2.6 | 07/12/2026 | Sai o título "Discos dos jogadores" e a descrição acima da grade principal |
