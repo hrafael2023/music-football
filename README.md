@@ -16,6 +16,7 @@ A versão aparece no rodapé (`v2.7 · data`). A cada mudança publicada, atuali
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.8 | 07/12/2026 | Menu: "Música & Literatura" passa a ter link para o novo site |
 | v2.7 | 07/12/2026 | "26 discos no arquivo" vira "26 discos" |
 | v2.6 | 07/12/2026 | Sai o título "Discos dos jogadores" e a descrição acima da grade principal |
 | v2.5 | 07/12/2026 | Ordenar abaixo dos filtros, como no brstamps |
