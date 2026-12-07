@@ -136,7 +136,7 @@ button{font:inherit;color:inherit}
 
 .disco{display:flex;flex-direction:column;height:100%;margin:0}
 .disco-img{position:relative;display:block;aspect-ratio:1/1;background:var(--paper);transition:background .25s ease}
-/* escala real: 12" ocupa 82% da célula; 10" e 7" ficam proporcionalmente menores (--esc = polegadas / 12) */
+/* escala das capas: 12" ocupa 82% da célula; 10" = 88% e 7" = 70% do tamanho do 12" (--esc) */
 .disco-img img{position:absolute;inset:0;margin:auto;width:calc(82% * var(--esc,1));height:calc(82% * var(--esc,1));object-fit:contain;
   filter:drop-shadow(0 8px 16px var(--sombra));transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s ease}
 .disco:hover .disco-img{background:var(--tile)}
@@ -217,7 +217,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas</span>
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.9 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.10 · 07/12/2026</a>
 </div></footer>
 
 <script>
@@ -254,13 +254,15 @@ const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
+// tamanho da capa em relação ao 12"
+const ESCALA = {12: 1, 10: 0.88, 7: 0.70};
 
 $("#total").textContent = DISCOS.length;
 
 // cartões
 DISCOS.forEach(d => {
   const li = document.createElement("li");
-  li.style.setProperty("--esc", (parseInt(d.fmt) / 12).toFixed(4));
+  li.style.setProperty("--esc", ESCALA[parseInt(d.fmt)] || 1);
   li.innerHTML = `<figure class="disco">
     <div class="disco-img"><img src="covers/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy"></div>
     <figcaption class="disco-info">
