@@ -12,10 +12,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.5 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.6 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.6 | 07/12/2026 | Sai o título "Discos dos jogadores" e a descrição acima da grade principal |
 | v2.5 | 07/12/2026 | Ordenar abaixo dos filtros, como no brstamps |
 | v2.4 | 07/12/2026 | Menu no topo (Música & Futebol · Música & Literatura, ainda sem link) no lugar do logo |
 | v2.3 | 07/12/2026 | Ordenar (mais antigo, mais recente, alfabética) e jogadores em ordem alfabética no filtro |
