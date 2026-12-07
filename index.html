@@ -54,6 +54,8 @@ button{font:inherit;color:inherit}
 .menu [aria-current]{color:var(--ink);font-weight:700}
 .menu-futuro{cursor:default}
 @media (max-width:400px){.menu{gap:16px;font-size:13px}}
+/* nome longo do site irmão quebra em 2 linhas no celular, sem passar por baixo do botão de tema */
+@media (max-width:560px){.menu{line-height:1.15}.menu a:last-child{white-space:normal;min-width:0}.tema-btn{flex-shrink:0}}
 .tema-btn{margin-left:auto;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:var(--paper);cursor:pointer}
 .tema-btn:hover{border-color:var(--ink)}
 .tema-btn svg{width:18px;height:18px;transition:transform .4s cubic-bezier(.4,0,.2,1)}
@@ -166,7 +168,7 @@ button{font:inherit;color:inherit}
 <header class="topo"><div class="wrap">
   <nav class="menu" aria-label="Principal">
     <a href="./" aria-current="page" data-t="Música &amp; Futebol">Música &amp; Futebol</a>
-    <a href="https://hrafael2023.github.io/music-literature/" data-t="Música &amp; Literatura">Música &amp; Literatura</a>
+    <a href="https://hrafael2023.github.io/music-literature/" data-t="Discografia da Literatura Brasileira">Discografia da Literatura Brasileira</a>
   </nav>
   <button class="tema-btn" type="button" aria-pressed="false" aria-label="Alternar modo claro e escuro" title="Modo claro/escuro (C)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
 </div></header>
@@ -222,7 +224,7 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.15 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.16 · 07/12/2026</a>
 </div></footer>
 
 <script>
