@@ -19,6 +19,7 @@ A versão aparece no rodapé (`v2.16 · data`). A cada mudança publicada, atual
 | Versão | Data | Mudança |
 |---|---|---|
 | v2.16 | 07/12/2026 | Menu: o site irmão passa a se chamar "Discografia da Literatura Brasileira" |
+| v2.16 | 07/12/2026 | Menu: "Música & Futebol Brasileiro" e "Discografia da Literatura Brasileira" |
 | v2.15 | 07/12/2026 | Título "Música & Futebol Brasileiro" |
 | v2.14 | 07/12/2026 | Código do disco sem link |
 | v2.13 | 07/12/2026 | Gravadora e código de cada disco (com link para o Discogs) e filtro Gravadora |
