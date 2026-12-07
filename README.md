@@ -8,16 +8,17 @@ Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriaçã
 
 Filtros por ano, formato (Todos, 7", 12"), jogador e gravadora; a seleção fica na URL (ex.: `?ano=1984&formato=12&jogador=Junior&gravadora=Odeon`).
 
-Gravadora (`grav`), código do disco (`cod`) e número do lançamento no Discogs (`dg`) vêm do [Discogs](https://www.discogs.com); o código na legenda leva à página do disco lá. A ordem também: `?ordem=recente` ou `?ordem=alfa`.
+Gravadora (`grav`), código do disco (`cod`) e número do lançamento no Discogs (`dg`) vêm do [Discogs](https://www.discogs.com); o `dg` fica no dado para consulta, sem link no site. A ordem também: `?ordem=recente` ou `?ordem=alfa`.
 
 Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `DISCOS`. O formato (`fmt`) pode ser `7"`, `10"` ou `12"`; a capa é desenhada em escala (12" = 100%, 10" = 88%, 7" = 70%) e o formato aparece sozinho no filtro.
 
 ## Versões
 
-A versão aparece no rodapé (`v2.13 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.14 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.14 | 07/12/2026 | Código do disco sem link |
 | v2.13 | 07/12/2026 | Gravadora e código de cada disco (com link para o Discogs) e filtro Gravadora |
 | v2.12 | 07/12/2026 | Rodapé só com a versão e a data |
 | v2.11 | 07/12/2026 | O número de discos no alto à direita acompanha os filtros |
