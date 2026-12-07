@@ -68,7 +68,16 @@ button{font:inherit;color:inherit}
 @media (max-width:640px){.capa{grid-template-columns:minmax(0,1fr)}.capa-num{text-align:left}}
 
 /* filtros: caixas com rótulo em versalete, como no Arquivo do brstamps */
-.filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 40px;position:sticky;top:60px;z-index:10;background:var(--paper)}
+/* Ordenar: discreto, em uma linha ("ORDENAR  Mais antigo ▾"), sem caixa, como no brstamps */
+.vista{display:flex;align-items:center;gap:18px;margin:20px 0 12px}
+.ordenar{position:relative;display:inline-flex;align-items:center;gap:10px}
+.ordenar>.rot{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ordenar select,.ordenar .combo-botao{width:auto;height:30px;padding:0 22px 0 0;border:0;border-radius:0;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:600;color:var(--ink);-webkit-appearance:none;appearance:none;
+  background:transparent no-repeat right 2px center/14px var(--seta)}
+.ordenar select:focus{outline:none}
+.ordenar .combo-painel{top:calc(100% + 6px);left:-8px;width:220px}
+.filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:0 0 40px;position:sticky;top:60px;z-index:10;background:var(--paper)}
 .filtros label{display:block;padding:10px 16px 12px;border-left:1px solid var(--line)}
 .filtros label:first-child{border-left:0}
 .filtros label:focus-within{background:var(--tile)}
@@ -164,6 +173,16 @@ button{font:inherit;color:inherit}
     <div class="capa-num"><b id="total"></b><span>discos no arquivo</span></div>
   </section>
 
+  <div class="vista">
+    <label class="ordenar"><span class="rot">Ordenar</span>
+      <select id="f-ord">
+        <option value="antigo">Mais antigo</option>
+        <option value="recente">Mais recente</option>
+        <option value="alfa">Ordem alfabética</option>
+      </select>
+    </label>
+  </div>
+
   <nav class="filtros" aria-label="Filtros">
     <label><span class="rot">Ano</span>
       <select id="f-ano"><option value="all">Todos</option></select>
@@ -197,7 +216,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Futebol · Design &amp; Futebol - Herbert Freitas</span>
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.2 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.3 · 07/12/2026</a>
 </div></footer>
 
 <script>
@@ -230,7 +249,7 @@ const DISCOS = [
   {extra:true, img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"'},
 ];
 
-const state = {ano:"all", fmt:"all", pl:"all"};
+const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
@@ -255,7 +274,7 @@ DISCOS.forEach(d => {
 const tally = {};
 DISCOS.forEach(d => { tally[d.nome] = (tally[d.nome] || 0) + 1; });
 Object.keys(tally)
-  .sort((a, b) => tally[b] - tally[a] || a.localeCompare(b, "pt-BR"))
+  .sort((a, b) => a.localeCompare(b, "pt-BR"))
   .forEach(p => {
     const o = document.createElement("option");
     o.value = p; o.textContent = `${p} (${tally[p]})`;
@@ -313,7 +332,7 @@ function combo(sel) {
   const nada = document.createElement("div");
   nada.className = "combo-nada"; nada.textContent = "Nenhum resultado"; nada.hidden = true;
   lista.appendChild(nada);
-  label.append(botao, limpa, painel);
+  if (sel.options[0].value === "all") label.append(botao, limpa, painel); else label.append(botao, painel);
   const ops = () => [...lista.querySelectorAll(".combo-op:not([hidden])")];
   const escolhe = v => { sel.value = v; sel.dispatchEvent(new Event("change")); fecha(true); };
   const me = {label, botao, painel};
@@ -348,17 +367,25 @@ function combo(sel) {
   syncs.push(() => {
     const o = sel.options[sel.selectedIndex];
     botao.textContent = o.dataset.nome || o.textContent;
-    label.classList.toggle("tem-valor", sel.value !== "all");
+    label.classList.toggle("tem-valor", sel.options[0].value === "all" && sel.value !== "all");
     lista.querySelectorAll(".combo-op").forEach(b => b.setAttribute("aria-selected", b.dataset.valor === sel.value));
   });
 }
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  combo($("#f-ano")); combo($("#f-fmt")); combo($("#f-pl"));
+  combo($("#f-ord")); combo($("#f-ano")); combo($("#f-fmt")); combo($("#f-pl"));
   document.addEventListener("click", e => { if (aberto && !aberto.label.contains(e.target)) fecha(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") fecha(true); });
 }
 
+// ordem: ano (sem ano no fim) ou nome do jogador; desempate por nome e título
+const cmpTxt = (a, b) => a.localeCompare(b, "pt-BR");
+const ORDENS = {
+  antigo:  (a, b) => (!a.ano - !b.ano) || cmpTxt(a.ano || "", b.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
+  recente: (a, b) => (!a.ano - !b.ano) || cmpTxt(b.ano || "", a.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
+  alfa:    (a, b) => cmpTxt(a.nome, b.nome) || cmpTxt(a.ano || "9999", b.ano || "9999") || cmpTxt(a.titulo, b.titulo),
+};
 function apply() {
+  [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0, nMain = 0, nExtra = 0;
   DISCOS.forEach(d => {
     const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl);
@@ -368,11 +395,13 @@ function apply() {
   $("#sec-main").hidden = !nMain;
   $("#sec-extra").hidden = !nExtra;
   $("#empty").hidden = n > 0;
+  $("#f-ord").value = state.ord;
   $("#f-ano").value = state.ano;
   $("#f-fmt").value = state.fmt;
   $("#f-pl").value = state.pl;
   syncs.forEach(f => f());
   const q = new URLSearchParams();
+  if (state.ord !== "antigo") q.set("ordem", state.ord);
   if (state.ano !== "all") q.set("ano", state.ano);
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
   if (state.pl !== "all") q.set("jogador", state.pl);
@@ -381,10 +410,12 @@ function apply() {
 
 $("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(); });
 $("#f-pl").addEventListener("change", e => { state.pl = e.target.value; apply(); });
+$("#f-ord").addEventListener("change", e => { state.ord = e.target.value; apply(); });
 $("#f-ano").addEventListener("change", e => { state.ano = e.target.value; apply(); });
 
 // filtros vindos da URL (?formato=7&jogador=Junior)
 const qs = new URLSearchParams(location.search);
+if (ORDENS[qs.get("ordem")]) state.ord = qs.get("ordem");
 if (qs.get("ano") && anos[qs.get("ano")]) state.ano = qs.get("ano");
 if (["7", "12"].includes(qs.get("formato"))) state.fmt = qs.get("formato") + '"';
 if (qs.get("jogador") && tally[qs.get("jogador")]) state.pl = qs.get("jogador");
