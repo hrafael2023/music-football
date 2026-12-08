@@ -130,6 +130,7 @@ button{font:inherit;color:inherit}
   font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
 .combo-op:hover,.combo-op:focus-visible{background:var(--tile);outline:none}
 .combo-op[aria-selected="true"]{font-weight:700}
+.combo-op.fora{display:none}
 .combo-n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
 .combo-nada{padding:7px 10px;font-size:13px;color:var(--muted)}
 /* × para voltar a "Todos" quando há um valor (no lugar da seta) */
@@ -249,7 +250,7 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.17 · 08/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.18 · 08/12/2026</a>
 </div></footer>
 
 <script>
@@ -396,7 +397,7 @@ function combo(sel) {
   nada.className = "combo-nada"; nada.textContent = "Nenhum resultado"; nada.hidden = true;
   lista.appendChild(nada);
   if (sel.options[0].value === "all") label.append(botao, limpa, painel); else label.append(botao, painel);
-  const ops = () => [...lista.querySelectorAll(".combo-op:not([hidden])")];
+  const ops = () => [...lista.querySelectorAll(".combo-op:not([hidden]):not(.fora)")];
   const escolhe = v => { sel.value = v; sel.dispatchEvent(new Event("change")); fecha(true); };
   const me = {label, botao, painel};
   function abre() {
@@ -410,7 +411,7 @@ function combo(sel) {
     let n = 0;
     lista.querySelectorAll(".combo-op").forEach(b => {
       const t = b.textContent.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{M}/gu, "");
-      b.hidden = q && !t.includes(q); if (!b.hidden) n++;
+      b.hidden = q && !t.includes(q); if (!b.hidden && !b.classList.contains("fora")) n++;
     });
     nada.hidden = n > 0;
   }
@@ -431,7 +432,14 @@ function combo(sel) {
     const o = sel.options[sel.selectedIndex];
     botao.textContent = o.dataset.nome || o.textContent;
     label.classList.toggle("tem-valor", sel.options[0].value === "all" && sel.value !== "all");
-    lista.querySelectorAll(".combo-op").forEach(b => b.setAttribute("aria-selected", b.dataset.valor === sel.value));
+    // filtros contextuais: some o que não existe com os outros filtros; a contagem acompanha
+    const vale = new Map([...sel.options].map(o => [o.value, o]));
+    lista.querySelectorAll(".combo-op").forEach(b => {
+      b.setAttribute("aria-selected", b.dataset.valor === sel.value);
+      const o = vale.get(b.dataset.valor), n = b.querySelector(".combo-n");
+      b.classList.toggle("fora", !o);
+      if (o && n) n.textContent = o.dataset.n;
+    });
   });
 }
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -447,7 +455,28 @@ const ORDENS = {
   recente: (a, b) => (!a.ano - !b.ano) || cmpTxt(b.ano || "", a.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
   alfa:    (a, b) => cmpTxt(a.nome, b.nome) || cmpTxt(a.ano || "9999", b.ano || "9999") || cmpTxt(a.titulo, b.titulo),
 };
+// filtros contextuais (como no brstamps): cada filtro só oferece o que existe com os OUTROS
+// filtros aplicados, com a contagem refeita; o valor escolhido fica sempre na lista
+const FILTROS = {
+  ano:  {sel: $("#f-ano"),  de: anoDe},
+  fmt:  {sel: $("#f-fmt"),  de: d => d.fmt},
+  pl:   {sel: $("#f-pl"),   de: d => d.nome},
+  grav: {sel: $("#f-grav"), de: gravDe},
+};
+Object.values(FILTROS).forEach(f => { f.todas = [...f.sel.options]; });
+function contexto() {
+  for (const [k, f] of Object.entries(FILTROS)) {
+    const conta = {};
+    DISCOS.forEach(d => {
+      if (Object.entries(FILTROS).every(([j, g]) => j === k || state[j] === "all" || g.de(d) === state[j])) conta[f.de(d)] = (conta[f.de(d)] || 0) + 1;
+    });
+    const ficam = f.todas.filter(o => o.value === "all" || conta[o.value] || o.value === state[k]);
+    ficam.forEach(o => { if (o.dataset.n === undefined) return; o.dataset.n = conta[o.value] || 0; o.textContent = `${o.dataset.nome} (${o.dataset.n})`; });
+    f.sel.replaceChildren(...ficam);
+  }
+}
 function apply() {
+  contexto();
   [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0, nMain = 0, nExtra = 0;
   DISCOS.forEach(d => {
