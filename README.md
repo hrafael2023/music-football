@@ -14,10 +14,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.16 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.17 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.17 | 08/12/2026 | Cabeçalho igual ao da Discografia: menu hamburger e título no topo no celular; filtros sem fixar no celular |
 | v2.16 | 07/12/2026 | Menu: o site irmão passa a se chamar "Discografia da Literatura Brasileira" |
 | v2.16 | 07/12/2026 | Menu: "Música & Futebol Brasileiro" e "Discografia da Literatura Brasileira" |
 | v2.15 | 07/12/2026 | Título "Música & Futebol Brasileiro" |

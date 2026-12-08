@@ -55,11 +55,26 @@ button{font:inherit;color:inherit}
 .menu-futuro{cursor:default}
 @media (max-width:400px){.menu{gap:16px;font-size:13px}}
 /* nome longo do site irmão quebra em 2 linhas no celular, sem passar por baixo do botão de tema */
-@media (max-width:560px){.menu{line-height:1.15}.menu a:last-child{white-space:normal;min-width:0}.tema-btn{flex-shrink:0}}
+@media (max-width:560px){.menu{line-height:1.15}.menu [aria-current]{white-space:normal;min-width:0}.tema-btn{flex-shrink:0}}
 .tema-btn{margin-left:auto;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:var(--paper);cursor:pointer}
 .tema-btn:hover{border-color:var(--ink)}
 .tema-btn svg{width:18px;height:18px;transition:transform .4s cubic-bezier(.4,0,.2,1)}
 .tema-btn[aria-pressed="true"] svg{transform:rotate(180deg)}
+/* menu do celular: os itens do cabeçalho num menu hamburger, à direita (como no brstamps) */
+.menu-movel{display:none}
+.menu-movel summary{list-style:none;width:40px;height:40px;display:grid;place-content:center;gap:4px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.menu-movel summary::-webkit-details-marker{display:none}
+.menu-movel summary:hover,.menu-movel[open] summary{border-color:var(--ink)}
+.menu-movel summary span{display:block;width:18px;height:2px;background:var(--ink)}
+.menu-movel nav{position:absolute;left:0;right:0;top:60px;display:flex;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px var(--sombra-painel)}
+.menu-movel nav a{padding:16px var(--gutter);border-top:1px solid var(--line);font-size:16px;color:var(--ink);text-decoration:none}
+.menu-movel nav a[aria-current]{font-weight:700}
+/* título no topo: aparece no celular quando o título da home sai da tela, sob o cabeçalho */
+.topo-titulo{display:none;min-width:0;font-weight:700;font-size:min(17px,calc((100vw - 140px) / 16.4));line-height:1.2;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(90deg,#009c3b 0%,#6dbb1e 50%,#f2c200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.topo.com-titulo .topo-titulo{opacity:1;visibility:visible}
+@media (max-width:640px){.topo .menu{display:none}.menu-movel{display:block;order:-2}.topo-titulo{display:block;order:-1}.topo .wrap{gap:12px}}
 
 /* capa */
 .capa{border:1px solid var(--line);margin-top:16px;padding:clamp(28px,5vw,56px) clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
@@ -84,6 +99,8 @@ button{font:inherit;color:inherit}
 .ordenar select:focus{outline:none}
 .ordenar .combo-painel{top:calc(100% + 6px);left:-8px;width:220px}
 .filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 0;position:sticky;top:60px;z-index:10;background:var(--paper)}
+/* no celular os filtros não ficam presos no topo: só o cabeçalho fica, e sobra espaço para os discos */
+@media (max-width:640px){.filtros{position:static}}
 .filtros label{display:block;padding:10px 16px 12px;border-left:1px solid var(--line)}
 .filtros label:first-child{border-left:0}
 .filtros label:focus-within{background:var(--tile)}
@@ -171,6 +188,14 @@ button{font:inherit;color:inherit}
     <a href="https://hrafael2023.github.io/music-literature/" data-t="Discografia da Literatura Brasileira">Discografia da Literatura Brasileira</a>
   </nav>
   <button class="tema-btn" type="button" aria-pressed="false" aria-label="Alternar modo claro e escuro" title="Modo claro/escuro (C)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  <a class="topo-titulo" href="#" aria-hidden="true" tabindex="-1">Música &amp; Futebol Brasileiro</a>
+  <details class="menu-movel">
+    <summary aria-label="Abrir menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="Principal">
+      <a href="./" aria-current="page">Música &amp; Futebol Brasileiro</a>
+      <a href="https://hrafael2023.github.io/music-literature/">Discografia da Literatura Brasileira</a>
+    </nav>
+  </details>
 </div></header>
 
 <main class="wrap">
@@ -224,7 +249,7 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.16 · 07/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.17 · 08/12/2026</a>
 </div></footer>
 
 <script>
@@ -464,6 +489,20 @@ if (fmts[qs.get("formato") + '"']) state.fmt = qs.get("formato") + '"';
 if (qs.get("jogador") && tally[qs.get("jogador")]) state.pl = qs.get("jogador");
 if (qs.get("gravadora") && gravs[qs.get("gravadora")]) state.grav = qs.get("gravadora");
 apply();
+
+// menu do celular: fecha ao clicar fora, ao escolher um item ou com Esc
+{ const m = $(".menu-movel");
+  document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; });
+  m.querySelector("nav").addEventListener("click", e => { if (e.target.closest("a")) m.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+  matchMedia("(max-width:640px)").addEventListener("change", e => { if (!e.matches) m.open = false; }); }
+// celular: quando o título da home passa por baixo do cabeçalho, ele aparece no topo; um toque nele volta ao início
+{ const topo = $(".topo"), h = $(".capa h1"), t = $(".topo-titulo");
+  let pedido = false;
+  const confere = () => { pedido = false; topo.classList.toggle("com-titulo", h.getBoundingClientRect().bottom <= topo.offsetHeight); };
+  addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(confere); } }, {passive: true});
+  addEventListener("resize", confere); confere();
+  t.addEventListener("click", e => { e.preventDefault(); scrollTo({top: 0, behavior: "smooth"}); }); }
 
 // tema claro/escuro
 const tg = $(".tema-btn");
