@@ -14,10 +14,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.24 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.25 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.25 | 10/12/2026 | Novo disco: Tite, "O Crack-Cantor" (Discos Desportivos DD-8, 1963) |
 | v2.24 | 10/12/2026 | Extras divididos em "Discos com música composta por jogadores" e "Capas de discos que homenageiam grandes craques" |
 | v2.23 | 10/12/2026 | Extras: "Músicas compostas por jogadores e capas que homenageiam grandes craques." |
 | v2.22 | 10/12/2026 | Novo subtítulo: "Um catálogo de discos ligados ao futebol brasileiro…" |
