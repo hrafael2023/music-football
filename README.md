@@ -14,10 +14,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.22 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.23 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.23 | 10/12/2026 | Extras: "Músicas compostas por jogadores e capas que homenageiam grandes craques." |
 | v2.22 | 10/12/2026 | Novo subtítulo: "Um catálogo de discos ligados ao futebol brasileiro…" |
 | v2.21 | 10/12/2026 | Novo nome: Discografia do Futebol Brasileiro (título, aba e menu) |
 | v2.20 | 10/12/2026 | Novo disco: Sócrates, "Peguei um Ita no Norte" (RCA 102.0368, 1982) |
