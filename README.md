@@ -1,4 +1,4 @@
-# Música & Futebol
+# Discografia do Futebol Brasileiro
 
 Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriação do antigo Google Sites
 (sites.google.com/view/musicaefutebol), com o visual baseado no design system do [brstamps.org](https://brstamps.org/).
