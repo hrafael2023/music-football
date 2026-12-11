@@ -141,6 +141,7 @@ button{font:inherit;color:inherit}
 .secao{margin:0 0 64px}
 .secao h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
 .secao p.desc{margin:4px 0 14px;font-size:14px;color:var(--ink-2)}
+.secao h2 + .grade{margin-top:14px}
 
 /* grade com fios: 3 colunas no computador */
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin:0;padding:0;list-style:none}
@@ -228,17 +229,21 @@ button{font:inherit;color:inherit}
     <ul class="grade" id="grid-main"></ul>
   </section>
 
-  <section class="secao" id="sec-extra">
-    <h2>Extras</h2>
-    <p class="desc">Músicas compostas por jogadores e capas que homenageiam grandes craques.</p>
-    <ul class="grade" id="grid-extra"></ul>
+  <section class="secao" id="sec-comp">
+    <h2>Discos com música composta por jogadores</h2>
+    <ul class="grade" id="grid-comp"></ul>
+  </section>
+
+  <section class="secao" id="sec-capa">
+    <h2>Capas de discos que homenageiam grandes craques</h2>
+    <ul class="grade" id="grid-capa"></ul>
   </section>
 
   <p class="vazio" id="empty" hidden>Nenhum disco com esses filtros.</p>
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.23 · 10/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.24 · 10/12/2026</a>
 </div></footer>
 
 <script>
@@ -263,13 +268,13 @@ const DISCOS = [
   {img:"18.jpg", nome:"Junior", titulo:"Tem Que Arrebentar!", ano:"1990", fmt:'12"', grav:"EMI", cod:"064 794144 1", dg:10667142},
   {img:"19.jpg", nome:"Raul Plassmann", titulo:"Eu Te Amo, Tu Me Amas", ano:null, fmt:'7"', grav:"Bemol", cod:"BMCS-625", dg:38738466},
   {img:"27.jpg", nome:"Sócrates", titulo:"Peguei um Ita no Norte", ano:"1982", fmt:'7"', grav:"RCA", cod:"102.0368", dg:39231735},
-  {extra:true, img:"20.jpg", nome:"Garrincha", titulo:"Elza Soares - Receita de Balanço", ano:"1964", fmt:'7"', grav:"Odeon", cod:"7B-066", dg:13551006},
-  {extra:true, img:"21.jpg", nome:"Neto", titulo:"Tom Zé & Gereba", ano:"1990", fmt:'12"', grav:"Independente", cod:"521.404.183", dg:5677470},
-  {extra:true, img:"22.jpg", nome:"Falcão", titulo:"Jorge Ben - L’Ottavo Re di Roma", ano:"1983", fmt:'7"', grav:"CGD", cod:"CGD 10462", dg:2792897},
-  {extra:true, img:"23.png", nome:"Pelé", titulo:"Wilson Miranda - Obrigado Pelé", ano:"1971", fmt:'7"', grav:"RCA Victor", cod:"LC-6703", dg:26046187},
-  {extra:true, img:"24.jpg", nome:"Rivelino", titulo:"O Canto Paracambi do Curió", ano:null, fmt:'7"', grav:"Tapecar", cod:"CS-CURIÓ-001", dg:21367144},
-  {extra:true, img:"25.jpg", nome:"Tostão", titulo:"Milton Nascimento - Trilha do filme Tostão, a Fera de Ouro", ano:"1970", fmt:'12"', grav:"Odeon", cod:"7BD-1202", dg:4266399},
-  {extra:true, img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"', grav:"Mantra Records", cod:"MAN 818", dg:5552573},
+  {extra:"comp", img:"20.jpg", nome:"Garrincha", titulo:"Elza Soares - Receita de Balanço", ano:"1964", fmt:'7"', grav:"Odeon", cod:"7B-066", dg:13551006},
+  {extra:"capa", img:"21.jpg", nome:"Neto", titulo:"Tom Zé & Gereba", ano:"1990", fmt:'12"', grav:"Independente", cod:"521.404.183", dg:5677470},
+  {extra:"capa", img:"22.jpg", nome:"Falcão", titulo:"Jorge Ben - L’Ottavo Re di Roma", ano:"1983", fmt:'7"', grav:"CGD", cod:"CGD 10462", dg:2792897},
+  {extra:"capa", img:"23.png", nome:"Pelé", titulo:"Wilson Miranda - Obrigado Pelé", ano:"1971", fmt:'7"', grav:"RCA Victor", cod:"LC-6703", dg:26046187},
+  {extra:"capa", img:"24.jpg", nome:"Rivelino", titulo:"O Canto Paracambi do Curió", ano:null, fmt:'7"', grav:"Tapecar", cod:"CS-CURIÓ-001", dg:21367144},
+  {extra:"capa", img:"25.jpg", nome:"Tostão", titulo:"Milton Nascimento - Trilha do filme Tostão, a Fera de Ouro", ano:"1970", fmt:'12"', grav:"Odeon", cod:"7BD-1202", dg:4266399},
+  {extra:"capa", img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"', grav:"Mantra Records", cod:"MAN 818", dg:5552573},
 ];
 
 const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all", grav:"all"};
@@ -294,7 +299,7 @@ DISCOS.forEach(d => {
       ${d.grav ? `<p class="disco-sel">${esc(d.grav)} · <span class="disco-cod">${esc(d.cod)}</span></p>` : ""}
     </figcaption></figure>`;
   d.el = li;
-  (d.extra ? $("#grid-extra") : $("#grid-main")).appendChild(li);
+  $(d.extra ? "#grid-" + d.extra : "#grid-main").appendChild(li);
 });
 
 // combo de jogadores: por número de discos, depois nome
@@ -467,14 +472,15 @@ function contexto() {
 function apply() {
   contexto();
   [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
-  let n = 0, nMain = 0, nExtra = 0;
+  let n = 0, nMain = 0, nComp = 0, nCapa = 0;
   DISCOS.forEach(d => {
     const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl) && (state.grav === "all" || gravDe(d) === state.grav);
     d.el.hidden = !ok;
-    if (ok) { n++; d.extra ? nExtra++ : nMain++; }
+    if (ok) { n++; d.extra === "comp" ? nComp++ : d.extra === "capa" ? nCapa++ : nMain++; }
   });
   $("#sec-main").hidden = !nMain;
-  $("#sec-extra").hidden = !nExtra;
+  $("#sec-comp").hidden = !nComp;
+  $("#sec-capa").hidden = !nCapa;
   $("#empty").hidden = n > 0;
   $("#total").textContent = n;
   $("#total-rot").textContent = n === 1 ? "disco" : "discos";
