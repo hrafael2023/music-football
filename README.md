@@ -14,10 +14,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.28 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.29 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.29 | 11/12/2026 | Cinco discos com músicas compostas por Pelé (Sérgio Mendes, Moacyr Franco, Jair Rodrigues, Wilson Simonal) |
 | v2.28 | 10/12/2026 | Dois discos novos nas homenagens: "Roberto Dinamite, A Emoção do Gol!" (RCA, 1984) e "As Favoritas de Zico" (RCA Victor) |
 | v2.27 | 10/12/2026 | Novo disco com música composta por jogador: Roberto Dinamite, "Vem Amor" no LP Na Empolgação dos Blocos de Embalo (RCA Camden, 1980) |
 | v2.26 | 10/12/2026 | Novo disco nas homenagens: Garrincha, "Glevis Miranda - Obrigado Mané" (O Discolino, 1983) |
