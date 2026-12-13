@@ -14,10 +14,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.31 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.32 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.32 | 13/12/2026 | Três discos novos: Juary (Sarà Così) e Mazzola (José Altafini): Juventus Mia Senhora e La Rosa |
 | v2.31 | 13/12/2026 | Ordem padrão fixa, sorteada uma vez (como na Discografia da Literatura); Ordenar abre com "Selecione" |
 | v2.30 | 13/12/2026 | Oito discos: Pelé (Perdão, Não Tem; O Mundo de Pelé), Garrincha (Pé Redondo) e homenagens a Zico (3), Romário e Sócrates |
 | v2.29 | 11/12/2026 | Cinco discos com músicas compostas por Pelé (Sérgio Mendes, Moacyr Franco, Jair Rodrigues, Wilson Simonal) |
