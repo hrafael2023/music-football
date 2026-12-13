@@ -15,6 +15,8 @@ Navegação Anterior/Próximo (setas do teclado e deslizar no celular) pelas tr�
 Cada disco tem link próprio: `#<código>` (ex.: `#401-6147`). Para a contracapa, ponha a imagem em `covers/`
 e acrescente `verso:"NN-b.jpg"` na linha do disco: aparecem as miniaturas e a capa vira no clique.
 
+Busca por texto acima dos filtros (jogador, título, faixas, intérpretes, compositores, gravadora e código; sem acentos; trechos entre aspas como palavras inteiras), na URL como `?q=`.
+
 Filtros por ano, formato (Todos, 7", 12"), jogador e gravadora; a seleção fica na URL (ex.: `?ano=1984&formato=12&jogador=Junior&gravadora=Odeon`).
 
 Gravadora (`grav`), código do disco (`cod`) e número do lançamento no Discogs (`dg`) vêm do [Discogs](https://www.discogs.com); o `dg` fica no dado para consulta, sem link no site. A ordem também: `?ordem=antigo`, `?ordem=recente` ou `?ordem=alfa`. Sem `ordem`, vale a ordem padrão: a da lista `DISCOS`, sorteada uma vez e fixa; discos novos entram no fim da sua seção.
@@ -23,10 +25,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.33 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.34 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.34 | 13/12/2026 | Busca por texto acima dos filtros, como na Discografia da Literatura (jogador, título, faixas, intérpretes, compositores, gravadora e código); dados do disco do Figueroa (Independente RA-001, faixas) |
 | v2.33 | 13/12/2026 | Ficha de cada disco num box, como na Discografia da Literatura: dados, intérprete, rotação e faixas por lado com compositores (do Discogs), Anterior/Próximo, tela cheia, compartilhar e link próprio (#código e disco/código/) |
 | v2.32 | 13/12/2026 | Três discos novos: Juary (Sarà Così) e Mazzola (José Altafini): Juventus Mia Senhora e La Rosa |
 | v2.31 | 13/12/2026 | Ordem padrão fixa, sorteada uma vez (como na Discografia da Literatura); Ordenar abre com "Selecione" |

@@ -1,4 +1,5 @@
-// Intérpretes, rotação e faixas de cada disco, do Discogs (chave: número do release, o dg da lista DISCOS).
+// Intérpretes, rotação e faixas de cada disco, do Discogs (chave: número do release, o dg da lista DISCOS;
+// discos fora do Discogs usam o slug do código).
 // Cada lado: [letra, faixas]; cada faixa: [título, intérprete da faixa (se diferente), compositores].
 const DETALHES = {
   9059767: {"int": "Pelé", "rpm": "33⅓", "lados": [["A", [["Moleque Danado"]]], ["B", [["Criança"]]]]},
@@ -48,4 +49,5 @@ const DETALHES = {
   10980384: {"int": "El V and the Gardenhouse", "rpm": "45", "lados": [["A", [["El Doctor"]]], ["B", [["Tamarita"]]]]},
   5552573: {"int": "Mauro Farina e Yosè Dirceu", "lados": [["A", [["Ciao Amigo", "Mauro Farina"]]], ["B", [["Ciao Amigo (Parte 2)", "Yosè Dirceu"]]]]},
   2792897: {"int": "Jorge Ben", "rpm": "45", "lados": [["A", [["Falcão (L'Ottavo Re Di Roma)"]]], ["B", [["Lorella"]]]]},
+  "ra-001": {"int": "Figueroa", "lados": [["A", [["Figueroa a Grande Atração"], ["Os Campos do Amor"]]], ["B", [["E Um Vazio Ficou"], ["Tristeza Y Soledad"]]]]},
 };

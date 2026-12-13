@@ -17,6 +17,7 @@
   --paper:#ffffff;--tile:#f3f4f1;--accent:#0e6b4f;
   --topo:rgba(255,255,255,.92);--sombra-painel:rgba(0,0,0,.08);--sombra:rgba(20,30,25,.18);--sombra-hover:rgba(20,30,25,.26);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201e' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
   --max:1360px;--gutter:clamp(16px,3vw,32px);
   --font:"DM Sans","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
   color-scheme:light;
@@ -26,12 +27,14 @@
   --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
   --topo:rgba(17,23,21,.9);--sombra-painel:rgba(0,0,0,.45);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --ink:#e9ecea;--ink-2:#c3cac7;--muted:#8e9894;--line:#2b3330;
   --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
   --topo:rgba(17,23,21,.9);--sombra-painel:rgba(0,0,0,.45);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
   color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -80,6 +83,13 @@ button{font:inherit;color:inherit}
 .capa-num span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 @media (max-width:640px){.capa{grid-template-columns:minmax(0,1fr)}.capa-num{text-align:left}}
 
+/* busca por texto, acima dos filtros, como a do Arquivo do brstamps */
+.busca{display:flex;border:1px solid var(--line);margin:28px 0 0}
+.busca input{width:100%;min-height:64px;padding:0 24px 0 56px;border:0;border-radius:0;font:inherit;font-size:17px;color:var(--ink);
+  background:var(--paper) no-repeat 22px 50%/20px var(--lupa);-webkit-appearance:none;appearance:none}
+.busca input:focus{outline:none;background-color:var(--tile)}
+.busca input::placeholder{color:var(--muted);opacity:1}
+@media (max-width:640px){.busca input{min-height:54px;font-size:16px;padding-left:48px;background-position:18px 50%}}
 /* filtros: caixas com rótulo em versalete, como no Arquivo do brstamps */
 /* Ordenar: discreto, em uma linha ("ORDENAR  Mais antigo ▾"), sem caixa, como no brstamps */
 .vista{display:flex;align-items:center;gap:18px;margin:20px 0 24px}
@@ -300,6 +310,10 @@ dialog.tela-disco img.pol-7{--k:.7}
     <div class="capa-num"><b id="total"></b><span id="total-rot">discos</span></div>
   </section>
 
+  <form class="busca" role="search" onsubmit="return false">
+    <input type="search" id="f-q" placeholder="Busque por jogador, título, faixa, intérprete, compositor ou código" data-ph="Busque por jogador, título, faixa, intérprete, compositor ou código" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+  </form>
+
   <nav class="filtros" aria-label="Filtros">
     <label><span class="rot">Ano</span>
       <select id="f-ano"><option value="all">Todos</option></select>
@@ -342,11 +356,11 @@ dialog.tela-disco img.pol-7{--k:.7}
     <ul class="grade" id="grid-capa"></ul>
   </section>
 
-  <p class="vazio" id="empty" hidden>Nenhum disco com esses filtros.</p>
+  <p class="vazio" id="empty" hidden>Nenhum disco com essa busca e esses filtros.</p>
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.33 · 13/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.34 · 13/12/2026</a>
 </div></footer>
 
 <dialog class="ficha" aria-labelledby="ficha-titulo">
@@ -404,7 +418,7 @@ const DISCOS = [
   {img:"03.jpg", nome:"Marinho", titulo:"Eu Sou Assim", ano:"1975", fmt:'7"', grav:"Copacabana", cod:"CS-1650", dg:9350279},
   {img:"11.jpg", nome:"Pelé", titulo:"Tabelinha (c/ Elis Regina)", ano:"1970", fmt:'7"', grav:"Philips", cod:"365.291 PB", dg:8394538},
   {img:"13.jpg", nome:"Pelé", titulo:"Meu Mundo é uma Bola", ano:"1977", fmt:'7"', grav:"Atlantic", cod:"ATL 11023", dg:12176552},
-  {img:"08.jpg", nome:"Figueroa", titulo:"A Grande Atração", ano:"1975", fmt:'7"'},
+  {img:"08.jpg", nome:"Figueroa", titulo:"A Grande Atração", ano:"1975", fmt:'7"', grav:"Independente", cod:"RA-001"},
   {img:"09.jpg", nome:"Zico", titulo:"Batuquê de Praia (c/ Fagner)", ano:"1982", fmt:'7"', grav:"CBS", cod:"43.092", dg:5781908},
   {img:"39.jpg", nome:"Pelé", titulo:"Canção de Natal (LP O Mundo de Pelé)", ano:"1969", fmt:'12"', grav:"Museu da Imagem e do Som", cod:"MIS 018", dg:4691653},
   {img:"19.jpg", nome:"Raul Plassmann", titulo:"Eu Te Amo, Tu Me Amas", ano:null, fmt:'7"', grav:"Bemol", cod:"BMCS-625", dg:38738466},
@@ -451,7 +465,20 @@ const DISCOS = [
 // slug: o código do disco (sem acentos, só letras, números e hífens); o link de cada disco é #<slug> e /disco/<slug>/
 const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 DISCOS.forEach((d, i) => { d.pos = i; d.slug = slug(d.cod || d.nome + " " + d.titulo); });
-const state = {ord:"padrao", ano:"all", fmt:"all", pl:"all", grav:"all"};
+// busca: sem acentos e sem maiúsculas; procura em jogador, título, faixas, intérpretes, compositores, gravadora e código
+const normB = t => String(t).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+DISCOS.forEach(d => {
+  const x = DETALHES[d.dg || d.slug] || {}, faixas = (x.lados || []).flatMap(([, fs]) => fs.flat());
+  d.busca = " " + normB([d.nome, d.titulo, x.int || "", ...faixas, d.grav || "", d.cod || ""].join(" ")).replace(/[^\p{L}\p{N}]+/gu, " ") + " " + normB(d.cod || "").replace(/[^\p{L}\p{N}]+/gu, "") + " ";
+});
+// trechos entre aspas são buscados como palavras inteiras ("rio" não acha "Riograndense"); o resto, por pedaço de palavra
+function casaBusca(d) {
+  const bruto = state.q.replace(/[“”„]/g, '"');
+  const exatos = [...bruto.matchAll(/"([^"]*)"?/g)].map(m => normB(m[1]).replace(/[^\p{L}\p{N}]+/gu, " ").trim()).filter(Boolean);
+  const termos = normB(bruto.replace(/"[^"]*"?/g, " ")).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return exatos.every(e => d.busca.includes(" " + e + " ")) && termos.every(t => d.busca.includes(t));
+}
+const state = {q:"", ord:"padrao", ano:"all", fmt:"all", pl:"all", grav:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
@@ -634,7 +661,7 @@ const ORDENS = {
   recente: (a, b) => (!a.ano - !b.ano) || cmpTxt(b.ano || "", a.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
   alfa:    (a, b) => cmpTxt(a.nome, b.nome) || cmpTxt(a.ano || "9999", b.ano || "9999") || cmpTxt(a.titulo, b.titulo),
 };
-// filtros contextuais (como no brstamps): cada filtro só oferece o que existe com os OUTROS
+// filtros contextuais (como no brstamps): cada filtro só oferece o que existe com a busca e os OUTROS
 // filtros aplicados, com a contagem refeita; o valor escolhido fica sempre na lista
 const FILTROS = {
   ano:  {sel: $("#f-ano"),  de: anoDe},
@@ -646,7 +673,7 @@ Object.values(FILTROS).forEach(f => { f.todas = [...f.sel.options]; });
 function contexto() {
   for (const [k, f] of Object.entries(FILTROS)) {
     const conta = {};
-    DISCOS.forEach(d => {
+    DISCOS.filter(casaBusca).forEach(d => {
       if (Object.entries(FILTROS).every(([j, g]) => j === k || state[j] === "all" || g.de(d) === state[j])) conta[f.de(d)] = (conta[f.de(d)] || 0) + 1;
     });
     const ficam = f.todas.filter(o => o.value === "all" || conta[o.value] || o.value === state[k]);
@@ -659,7 +686,7 @@ function apply() {
   [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0, nMain = 0, nComp = 0, nCapa = 0;
   DISCOS.forEach(d => {
-    const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl) && (state.grav === "all" || gravDe(d) === state.grav);
+    const ok = casaBusca(d) && (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl) && (state.grav === "all" || gravDe(d) === state.grav);
     d.el.hidden = !ok;
     if (ok) { n++; d.extra === "comp" ? nComp++ : d.extra === "capa" ? nCapa++ : nMain++; }
   });
@@ -676,6 +703,7 @@ function apply() {
   $("#f-grav").value = state.grav;
   syncs.forEach(f => f());
   const q = new URLSearchParams();
+  if (state.q.trim()) q.set("q", state.q.trim());
   if (state.ord !== "padrao") q.set("ordem", state.ord);
   if (state.ano !== "all") q.set("ano", state.ano);
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
@@ -686,12 +714,16 @@ function apply() {
 
 $("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(); });
 $("#f-pl").addEventListener("change", e => { state.pl = e.target.value; apply(); });
+$("#f-q").addEventListener("input", e => { state.q = e.target.value; apply(); });
+// celular: o texto longo do campo vira só "Buscar"
+{ const c = $("#f-q"), mq = matchMedia("(max-width:640px)"), poe = () => { c.placeholder = mq.matches ? "Buscar" : c.dataset.ph; }; poe(); mq.addEventListener("change", poe); }
 $("#f-ord").addEventListener("change", e => { state.ord = e.target.value; apply(); });
 $("#f-ano").addEventListener("change", e => { state.ano = e.target.value; apply(); });
 $("#f-grav").addEventListener("change", e => { state.grav = e.target.value; apply(); });
 
 // filtros vindos da URL (?formato=7&jogador=Junior)
 const qs = new URLSearchParams(location.search);
+if (qs.get("q")) { state.q = qs.get("q"); $("#f-q").value = state.q; }
 if (ORDENS[qs.get("ordem")]) state.ord = qs.get("ordem");
 if (qs.get("ano") && anos[qs.get("ano")]) state.ano = qs.get("ano");
 if (fmts[qs.get("formato") + '"']) state.fmt = qs.get("formato") + '"';
@@ -721,7 +753,7 @@ function faixaHtml(f, i, d) {
   return `<li${jog ? ' class="do-jog"' : ""}><span class="num">${i + 1}</span><span>${esc(t)}${cred ? ` <span class="cred">${a ? "— " : ""}${esc(cred)}</span>` : ""}</span></li>`;
 }
 function faixasHtml(d) {
-  const x = DETALHES[d.dg];
+  const x = DETALHES[d.dg || d.slug];
   if (!x) return `<h3>Faixas</h3><p class="sem">Faixas não informadas.</p>`;
   return x.lados.map(([l, fs]) => `<h3>${l ? "Lado " + l : "Faixas"}</h3><ol>${fs.map((f, i) => faixaHtml(f, i, d)).join("")}</ol>`).join("");
 }
@@ -748,7 +780,7 @@ function fichaMostra(d) {
   if (d.verso) { fq('.ficha-thumbs [data-lado="capa"] img').src = "covers/" + d.img; fq('.ficha-thumbs [data-lado="contracapa"] img').src = "covers/" + d.verso; }
   fq(".ficha-rotulo").textContent = [[d.grav, d.cod].filter(Boolean).join(" "), d.ano || "ano desconhecido"].filter(Boolean).join(" · ");
   fq("#ficha-titulo").textContent = d.titulo;
-  const x = DETALHES[d.dg] || {};
+  const x = DETALHES[d.dg || d.slug] || {};
   const linhas = [
     ["Jogador", d.nome],
     [/ e |, /.test(x.int || "") ? "Intérpretes" : "Intérprete", x.int],
