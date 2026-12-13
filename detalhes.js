@@ -50,5 +50,6 @@ const DETALHES = {
   5552573: {"int": "Mauro Farina e Yosè Dirceu", "lados": [["A", [["Ciao Amigo", "Mauro Farina"]]], ["B", [["Ciao Amigo (Parte 2)", "Yosè Dirceu"]]]]},
   2792897: {"int": "Jorge Ben", "rpm": "45", "lados": [["A", [["Falcão (L'Ottavo Re Di Roma)"]]], ["B", [["Lorella"]]]]},
   24945283: {"int": "Celso Silva e Figueroa", "rpm": "33⅓", "lados": [["A", [["Figueroa, Patrão da Área (samba)", "Celso Silva", "Regis Antônio"]]], ["B", [["Poemas de Amor Nº 20", "Figueroa", "Pablo Neruda"]]]]},
+  14163358: {"int": "Elías Figueroa", "rpm": "45", "lados": [["A", [["Marcha del Mundial"]]], ["B", [["Muchacha de los Ojos Tristes"]]]]},
   "ra-001": {"int": "Figueroa", "lados": [["A", [["Figueroa a Grande Atração"], ["Os Campos do Amor"]]], ["B", [["E Um Vazio Ficou"], ["Tristeza Y Soledad"]]]]},
 };
