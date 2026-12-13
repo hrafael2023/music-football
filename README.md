@@ -5,6 +5,15 @@ Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriaçã
 
 - `index.html` — página única, sem dependências. Os discos ficam na lista `DISCOS` dentro do script.
 - `covers/` — capas dos discos.
+- `detalhes.js` — intérprete, rotação e faixas de cada disco (com os compositores), do Discogs, pela chave `dg`.
+- `disco/<código>/` — uma página por disco, só para compartilhar (prévia com a capa); leva à ficha na home.
+  Gerada por `python3 scripts/paginas.py` — rode de novo ao incluir ou mudar discos.
+
+Um clique no disco abre a ficha num box (como na Discografia da Literatura): jogador, intérprete, gravadora,
+código, ano, formato, rotação e faixas por lado, com os compositores; a faixa composta pelo jogador fica em negrito.
+Navegação Anterior/Próximo (setas do teclado e deslizar no celular) pelas três seções, tela cheia e compartilhar.
+Cada disco tem link próprio: `#<código>` (ex.: `#401-6147`). Para a contracapa, ponha a imagem em `covers/`
+e acrescente `verso:"NN-b.jpg"` na linha do disco: aparecem as miniaturas e a capa vira no clique.
 
 Filtros por ano, formato (Todos, 7", 12"), jogador e gravadora; a seleção fica na URL (ex.: `?ano=1984&formato=12&jogador=Junior&gravadora=Odeon`).
 
@@ -14,10 +23,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.32 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.33 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.33 | 13/12/2026 | Ficha de cada disco num box, como na Discografia da Literatura: dados, intérprete, rotação e faixas por lado com compositores (do Discogs), Anterior/Próximo, tela cheia, compartilhar e link próprio (#código e disco/código/) |
 | v2.32 | 13/12/2026 | Três discos novos: Juary (Sarà Così) e Mazzola (José Altafini): Juventus Mia Senhora e La Rosa |
 | v2.31 | 13/12/2026 | Ordem padrão fixa, sorteada uma vez (como na Discografia da Literatura); Ordenar abre com "Selecione" |
 | v2.30 | 13/12/2026 | Oito discos: Pelé (Perdão, Não Tem; O Mundo de Pelé), Garrincha (Pé Redondo) e homenagens a Zico (3), Romário e Sócrates |

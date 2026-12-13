@@ -167,6 +167,108 @@ button{font:inherit;color:inherit}
 
 .vazio{border:1px solid var(--line);padding:40px 24px;color:var(--muted);margin:0 0 64px}
 
+/* ---------- ficha do disco (box), como a do brstamps ---------- */
+dialog.ficha{width:min(1120px,calc(100vw - 32px));height:min(820px,calc(100dvh - 32px));max-width:none;max-height:calc(100dvh - 32px);
+  padding:0;overflow:hidden;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(10,20,15,.25)}
+dialog.ficha::backdrop{background:rgba(14,22,20,.55);backdrop-filter:blur(3px)}
+/* topo e rodapé fixos; só o conteúdo do meio rola */
+dialog.ficha[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;animation:abre .22s ease-out}
+@keyframes abre{from{opacity:0;transform:translateY(8px)}}
+.ficha-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 16px 16px 28px;border-bottom:1px solid var(--line);background:var(--paper)}
+.ficha-topo>div:first-child{min-width:0}
+.ficha-topo .rotulo{margin:0 0 6px}
+.ficha-topo h2{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.ficha-conteudo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0}
+.ficha-img{position:relative;min-height:0;background:var(--tile);perspective:2000px}
+/* a capa ocupa a área como no cartão: 12" maior, 10" e 7" menores; um clique vira para a contracapa */
+.ficha-capa{--k:1;--sobe:0px;position:absolute;inset:calc(50% - 40% * var(--k) - var(--sobe)) calc(50% - 40% * var(--k)) calc(50% - 40% * var(--k) + var(--sobe));transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+.ficha-capa.pol-10{--k:.88}
+.ficha-capa.pol-7{--k:.7}
+.ficha-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-backface-visibility:hidden;backface-visibility:hidden;filter:drop-shadow(0 10px 24px var(--sombra-hover))}
+.ficha-capa img.verso{transform:rotateY(180deg)}
+.ficha-capa.tem-verso{cursor:pointer}
+.ficha-capa.virado{transform:rotateY(180deg)}
+.ficha-capa:focus-visible{outline:1px solid var(--accent);outline-offset:8px}
+/* miniaturas de capa e contracapa embaixo da capa grande (só quando há contracapa) */
+.ficha-img.com-thumbs .ficha-capa{--sobe:38px}
+.ficha-thumbs{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px}
+.ficha-thumbs[hidden]{display:none}
+.ficha-thumbs button{width:52px;height:52px;padding:4px;border:1px solid var(--line);background:var(--paper);cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.ficha-thumbs button:hover{opacity:1}
+.ficha-thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--ink)}
+.ficha-thumbs img{width:100%;height:100%;object-fit:contain}
+.ficha-corpo{padding:24px 32px 28px;overflow-y:auto;min-height:0}
+.ficha-dados{margin:0;display:grid;grid-template-columns:9.5em 1fr}
+.ficha-dados dt,.ficha-dados dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ficha-dados dt{color:var(--muted);padding-right:12px}
+.ficha-dados dd{color:var(--ink);overflow-wrap:anywhere}
+.ficha-dados .disco-cod{font-size:13px}
+.ficha-faixas h3{margin:28px 0 4px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ficha-faixas ol{margin:0;padding:0;list-style:none}
+.ficha-faixas li{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.ficha-faixas .num{color:var(--muted);font-variant-numeric:tabular-nums}
+.ficha-faixas .cred{color:var(--muted)}
+.ficha-faixas .sem{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.ficha-rodape{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.ficha-rodape button{height:42px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600}
+.ficha-rodape button:hover:not(:disabled){border-color:var(--ink)}
+.ficha-rodape button:disabled{opacity:.3;cursor:default}
+.ficha-contador{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ficha-fechar{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;cursor:pointer;font-size:22px;line-height:1;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.ficha-fechar:hover{border-color:var(--ink)}
+/* compartilhar: ao lado do fechar; abre o painel do sistema (celular) ou a lista de redes */
+.ficha-acoes{flex:none;display:flex;gap:8px}
+.compartilha{position:relative}
+.ficha-compartilhar{height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600}
+.ficha-compartilhar:hover,.ficha-compartilhar[aria-expanded="true"]{border-color:var(--ink)}
+.ficha-compartilhar svg,.ficha-tela svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.compartilha-painel{position:absolute;z-index:20;top:calc(100% + 8px);right:0;width:200px;padding:6px;display:grid;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px var(--sombra-painel)}
+.compartilha-painel[hidden]{display:none}
+.compartilha-painel a,.compartilha-painel button{display:block;padding:9px 12px;text-align:left;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer}
+.compartilha-painel a:hover,.compartilha-painel button:hover{background:var(--tile)}
+.compartilha-copiar{border-bottom:1px solid var(--line)!important;margin-bottom:4px}
+/* tela cheia: canto inferior direito da área da capa */
+.ficha-tela{position:absolute;right:12px;bottom:12px;z-index:1;width:40px;height:40px;display:grid;place-items:center;padding:0;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.ficha-tela:hover{border-color:var(--ink)}
+dialog.tela-disco{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tile);color:var(--ink)}
+dialog.tela-disco[open]{display:grid;place-items:center;animation:abre .18s ease-out}
+dialog.tela-disco::backdrop{background:var(--tile)}
+/* tela cheia mantém a escala dos formatos, como na grade e na ficha: 12" maior, 10" e 7" menores */
+dialog.tela-disco img{--k:1;width:calc((100vw - 2 * max(24px,6vmin)) * .9 * var(--k));height:calc((100dvh - 2 * max(24px,6vmin)) * .9 * var(--k));object-fit:contain;filter:drop-shadow(0 10px 24px var(--sombra-hover))}
+@media (min-width:821px){dialog.tela-disco img{width:calc(80vw * var(--k));height:calc(84dvh * var(--k))}}
+dialog.tela-disco img.pol-10{--k:.88}
+dialog.tela-disco img.pol-7{--k:.7}
+.tela-fechar{position:fixed;top:16px;right:16px}
+@media (max-width:820px){
+  .ficha-conteudo{display:block;overflow-y:auto}
+  .ficha-img{height:50vh}
+  .ficha-corpo{overflow:visible;padding:20px}
+  .ficha-topo{padding:14px 12px 12px 20px}
+  /* altura fixa (rótulo em 1 linha, título em 2): a capa não pula de lugar ao navegar */
+  .ficha-topo .rotulo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ficha-topo h2{font-size:19px;height:2.4em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .ficha-rodape{padding:10px 12px}
+  .ficha-rodape button{padding:0 14px}
+}
+@media (max-width:640px){
+  .ficha-compartilhar{width:40px;padding:0;justify-content:center}
+  .ficha-compartilhar span{display:none}
+}
+@media (max-width:560px){
+  dialog.ficha{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0}
+  .ficha-img{height:calc(42vh + 56px)}
+  .ficha-capa{--sobe:28px}
+  .ficha-img.com-thumbs .ficha-capa{--sobe:38px}
+  .ficha-corpo{padding:16px 18px 24px}
+  .ficha-dados{grid-template-columns:8em 1fr}
+  .ficha-dados dt,.ficha-dados dd,.ficha-faixas li{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.ficha-capa{transition:none}dialog.ficha[open],dialog.tela-disco[open]{animation:none}}
+.disco{cursor:pointer}
+.disco-img:focus-visible{outline:1px solid var(--accent);outline-offset:-6px}
+.ficha-faixas li.do-jog>span:last-child{font-weight:600}
+.ficha-faixas li.do-jog .cred{color:var(--ink-2)}
+
 /* rodapé */
 .rodape{border-top:1px solid var(--line);margin-top:24px}
 .rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:24px;padding-bottom:40px;font-size:13px;color:var(--muted)}
@@ -244,9 +346,56 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.32 · 13/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.33 · 13/12/2026</a>
 </div></footer>
 
+<dialog class="ficha" aria-labelledby="ficha-titulo">
+  <div class="ficha-topo">
+    <div>
+      <p class="rotulo ficha-rotulo"></p>
+      <h2 id="ficha-titulo"></h2>
+    </div>
+    <div class="ficha-acoes">
+      <div class="compartilha">
+        <button class="ficha-compartilhar" type="button" aria-haspopup="true" aria-expanded="false" title="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span>Compartilhar</span></button>
+        <div class="compartilha-painel" hidden>
+          <button type="button" class="compartilha-copiar">Copiar link</button>
+          <a data-rede="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a data-rede="facebook" target="_blank" rel="noopener">Facebook</a>
+          <a data-rede="x" target="_blank" rel="noopener">X</a>
+          <a data-rede="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-rede="pinterest" target="_blank" rel="noopener">Pinterest</a>
+          <a data-rede="email">E-mail</a>
+        </div>
+      </div>
+      <button class="ficha-fechar" type="button" aria-label="Fechar">×</button>
+    </div>
+  </div>
+  <div class="ficha-conteudo">
+    <div class="ficha-img">
+      <div class="ficha-capa"><img class="frente" alt="" decoding="async"><img class="verso" alt="" decoding="async"></div>
+      <div class="ficha-thumbs" hidden>
+        <button type="button" data-lado="capa" aria-label="Ver a capa" aria-pressed="true"><img alt=""></button>
+        <button type="button" data-lado="contracapa" aria-label="Ver a contracapa" aria-pressed="false"><img alt=""></button>
+      </div>
+      <button class="ficha-tela" type="button" aria-label="Ver a capa em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <div class="ficha-corpo">
+      <dl class="ficha-dados"></dl>
+      <div class="ficha-faixas"></div>
+    </div>
+  </div>
+  <div class="ficha-rodape">
+    <button class="ficha-ant" type="button" aria-label="Disco anterior"><span aria-hidden="true">←</span> Anterior</button>
+    <span class="ficha-contador" aria-live="polite"></span>
+    <button class="ficha-prox" type="button" aria-label="Próximo disco">Próximo <span aria-hidden="true">→</span></button>
+  </div>
+</dialog>
+<dialog class="tela-disco" aria-label="Capa em tela cheia">
+  <img alt="" decoding="async">
+  <button class="tela-fechar ficha-fechar" type="button" aria-label="Fechar tela cheia">×</button>
+</dialog>
+<script src="detalhes.js"></script>
 <script>
 const DISCOS = [
   {img:"05.jpg", nome:"Pelé", titulo:"Moleque Danado", ano:"1979", fmt:'7"', grav:"Som Livre", cod:"401.6147", dg:9059767},
@@ -299,7 +448,9 @@ const DISCOS = [
   {extra:"capa", img:"22.jpg", nome:"Falcão", titulo:"Jorge Ben - L’Ottavo Re di Roma", ano:"1983", fmt:'7"', grav:"CGD", cod:"CGD 10462", dg:2792897},
 ];
 
-DISCOS.forEach((d, i) => { d.pos = i; });
+// slug: o código do disco (sem acentos, só letras, números e hífens); o link de cada disco é #<slug> e /disco/<slug>/
+const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+DISCOS.forEach((d, i) => { d.pos = i; d.slug = slug(d.cod || d.nome + " " + d.titulo); });
 const state = {ord:"padrao", ano:"all", fmt:"all", pl:"all", grav:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -314,15 +465,24 @@ DISCOS.forEach(d => {
   const li = document.createElement("li");
   li.style.setProperty("--esc", ESCALA[parseInt(d.fmt)] || 1);
   li.innerHTML = `<figure class="disco">
-    <div class="disco-img"><img src="covers/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy"></div>
+    <div class="disco-img" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir a ficha de ${esc(d.titulo)}, ${esc(d.nome)}"><img src="covers/${d.img}" alt="" loading="lazy"></div>
     <figcaption class="disco-info">
       <div class="disco-meta"><span class="disco-ano">${d.ano || "ano desconhecido"}</span><span class="disco-fmt">${fmtTxt(d.fmt)}</span></div>
       <p class="disco-jog">${esc(d.nome)}</p>
       <p class="disco-tit">${esc(d.titulo)}</p>
       ${d.grav ? `<p class="disco-sel">${esc(d.grav)} · <span class="disco-cod">${esc(d.cod)}</span></p>` : ""}
     </figcaption></figure>`;
-  d.el = li;
+  d.el = li; li.dataset.i = DISCOS.indexOf(d);
   $(d.extra ? "#grid-" + d.extra : "#grid-main").appendChild(li);
+});
+
+// um clique no cartão abre a ficha do disco; na capa, Enter/Espaço também
+document.querySelectorAll(".grade").forEach(g => {
+  g.addEventListener("click", e => { const li = e.target.closest(".grade > li"); if (li) fichaAbre(DISCOS[li.dataset.i], li.querySelector(".disco-img")); });
+  g.addEventListener("keydown", e => {
+    const c = e.target.closest(".disco-img"); if (!c || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault(); fichaAbre(DISCOS[c.closest("li").dataset.i], c);
+  });
 });
 
 // combo de jogadores: por número de discos, depois nome
@@ -521,7 +681,7 @@ function apply() {
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
   if (state.pl !== "all") q.set("jogador", state.pl);
   if (state.grav !== "all") q.set("gravadora", state.grav);
-  history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
+  history.replaceState(null, "", (q.toString() ? "?" + q : location.pathname) + location.hash);
 }
 
 $("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(); });
@@ -539,6 +699,159 @@ if (qs.get("jogador") && tally[qs.get("jogador")]) state.pl = qs.get("jogador");
 if (qs.get("gravadora") && gravs[qs.get("gravadora")]) state.grav = qs.get("gravadora");
 apply();
 
+// ---------- ficha do disco (box), como a do brstamps
+// abre no clique do cartão; a ordem da navegação é a da grade (com a busca, os filtros e a ordem atuais);
+// o link de cada disco é #<código> (e /disco/<código>/ para compartilhar, com a prévia da capa)
+const ficha = document.querySelector("dialog.ficha"), telaDisco = document.querySelector("dialog.tela-disco");
+const fq = s => ficha.querySelector(s);
+const fichaCapa = fq(".ficha-capa");
+let fichaAtual = null, fichaOrigem = null;
+// a navegação passa pelas três seções, na ordem da página
+const visiveis = () => ["#grid-main", "#grid-comp", "#grid-capa"].flatMap(g => [...$(g).children]).filter(li => !li.hidden).map(li => DISCOS[li.dataset.i]);
+const porSlug = Object.fromEntries(DISCOS.map(d => [d.slug, d]));
+const pol = f => f ? `${parseInt(f)} polegadas` : "";
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+// nomes com que o jogador aparece nos créditos de compositor do Discogs
+const COMO_COMPOSITOR = {"Pelé": ["Pelé", "Edson Arantes do Nascimento"], "Garrincha": ["Mané Garrincha", "Garrincha"]};
+const compoe = (d, w) => (COMO_COMPOSITOR[d.nome] || [d.nome]).some(n => w.split(", ").some(x => norm(x) === norm(n)));
+// faixa: título; intérprete da faixa (coletâneas) e compositores mais claros; a composição do jogador em negrito
+function faixaHtml(f, i, d) {
+  const [t, a, w] = f, jog = w && compoe(d, w);
+  const cred = [a, w ? `(${w})` : ""].filter(Boolean).join(" ");
+  return `<li${jog ? ' class="do-jog"' : ""}><span class="num">${i + 1}</span><span>${esc(t)}${cred ? ` <span class="cred">${a ? "— " : ""}${esc(cred)}</span>` : ""}</span></li>`;
+}
+function faixasHtml(d) {
+  const x = DETALHES[d.dg];
+  if (!x) return `<h3>Faixas</h3><p class="sem">Faixas não informadas.</p>`;
+  return x.lados.map(([l, fs]) => `<h3>${l ? "Lado " + l : "Faixas"}</h3><ol>${fs.map((f, i) => faixaHtml(f, i, d)).join("")}</ol>`).join("");
+}
+const fichaVira = v => {
+  const virado = fichaCapa.classList.toggle("virado", v);
+  if (fichaCapa.classList.contains("tem-verso")) fichaCapa.setAttribute("aria-label", virado ? "Mostrar a capa" : "Mostrar a contracapa");
+  fq('.ficha-thumbs [data-lado="capa"]').setAttribute("aria-pressed", String(!virado));
+  fq('.ficha-thumbs [data-lado="contracapa"]').setAttribute("aria-pressed", String(virado));
+};
+function fichaMostra(d) {
+  fichaAtual = d;
+  compartilha.fecha();
+  fichaCapa.className = `ficha-capa pol-${parseInt(d.fmt) || 12}${d.verso ? " tem-verso" : ""}`;
+  fichaCapa.style.transition = "none";   // próximo disco: a capa volta de frente, sem girar
+  fichaVira(false);
+  fichaCapa.offsetWidth; fichaCapa.style.transition = "";
+  if (d.verso) { fichaCapa.setAttribute("role", "button"); fichaCapa.tabIndex = 0; }
+  else { fichaCapa.removeAttribute("role"); fichaCapa.removeAttribute("tabindex"); fichaCapa.removeAttribute("aria-label"); }
+  const fr = fq(".ficha-capa .frente"), vs = fq(".ficha-capa .verso");
+  fr.src = "covers/" + d.img; fr.alt = `Capa de ${d.titulo}`;
+  vs.hidden = !d.verso; if (d.verso) { vs.src = "covers/" + d.verso; vs.alt = `Contracapa de ${d.titulo}`; } else vs.removeAttribute("src");
+  fq(".ficha-img").classList.toggle("com-thumbs", !!d.verso);
+  fq(".ficha-thumbs").hidden = !d.verso;
+  if (d.verso) { fq('.ficha-thumbs [data-lado="capa"] img').src = "covers/" + d.img; fq('.ficha-thumbs [data-lado="contracapa"] img').src = "covers/" + d.verso; }
+  fq(".ficha-rotulo").textContent = [[d.grav, d.cod].filter(Boolean).join(" "), d.ano || "ano desconhecido"].filter(Boolean).join(" · ");
+  fq("#ficha-titulo").textContent = d.titulo;
+  const x = DETALHES[d.dg] || {};
+  const linhas = [
+    ["Jogador", d.nome],
+    [/ e |, /.test(x.int || "") ? "Intérpretes" : "Intérprete", x.int],
+    ["Gravadora", d.grav], ["Código", d.cod], ["Ano", d.ano || "Desconhecido"],
+    ["Formato", pol(d.fmt)], ["Rotação", x.rpm ? `${x.rpm} rpm` : ""],
+  ].filter(([, v]) => v);
+  fq(".ficha-dados").innerHTML = linhas.map(([k, v]) => `<dt>${esc(k)}</dt><dd${k === "Código" ? ' class="disco-cod"' : ""}>${esc(v)}</dd>`).join("");
+  fq(".ficha-faixas").innerHTML = faixasHtml(d);
+  const o = visiveis(), pos = o.indexOf(d);
+  fq(".ficha-contador").textContent = pos < 0 ? "" : `${pos + 1} de ${o.length}`;
+  fq(".ficha-ant").disabled = pos <= 0;
+  fq(".ficha-prox").disabled = pos < 0 || pos >= o.length - 1;
+  fq(".ficha-conteudo").scrollTop = 0; fq(".ficha-corpo").scrollTop = 0;
+  history.replaceState(null, "", location.pathname + location.search + "#" + d.slug);
+  [o[pos - 1], o[pos + 1]].forEach(x => x && [x.img, x.verso].forEach(f => { if (f) new Image().src = "covers/" + f; }));   // vizinhos prontos
+}
+function fichaAbre(d, origem) {
+  if (!d) return;
+  fichaOrigem = origem || null;
+  fichaMostra(d);
+  if (!ficha.open) ficha.showModal();
+}
+function fichaPasso(k) {
+  const o = visiveis(), n = o.indexOf(fichaAtual) + k;
+  if (n >= 0 && n < o.length) fichaMostra(o[n]);
+}
+fichaCapa.addEventListener("click", () => { if (fichaAtual && fichaAtual.verso) fichaVira(); });
+fq(".ficha-thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) fichaVira(b.dataset.lado === "contracapa"); });
+fichaCapa.addEventListener("keydown", e => { if (fichaAtual && fichaAtual.verso && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fichaVira(); } });
+fq(".ficha-fechar").addEventListener("click", () => ficha.close());
+fq(".ficha-ant").addEventListener("click", () => fichaPasso(-1));
+fq(".ficha-prox").addEventListener("click", () => fichaPasso(1));
+ficha.addEventListener("click", e => { if (e.target === ficha) ficha.close(); });   // clique fora da caixa fecha
+ficha.addEventListener("keydown", e => {
+  if (e.target.closest("input, .compartilha-painel")) return;
+  if (e.key === "ArrowLeft") fichaPasso(-1);
+  if (e.key === "ArrowRight") fichaPasso(1);
+});
+ficha.addEventListener("close", () => {
+  history.replaceState(null, "", location.pathname + location.search);
+  if (fichaOrigem && document.contains(fichaOrigem)) fichaOrigem.focus({preventScroll: true});
+});
+// celular: deslizar o dedo para o lado troca de disco
+let toque = null;
+ficha.addEventListener("touchstart", e => { const t = e.touches[0]; toque = e.touches.length === 1 ? {x: t.clientX, y: t.clientY} : null; }, {passive: true});
+ficha.addEventListener("touchend", e => {
+  if (!toque) return;
+  const t = e.changedTouches[0], dx = t.clientX - toque.x, dy = t.clientY - toque.y; toque = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) fichaPasso(dx < 0 ? 1 : -1);
+}, {passive: true});
+// tela cheia: só a capa (ou a contracapa, se estiver virada) e o fechar
+fq(".ficha-tela").addEventListener("click", () => {
+  if (!fichaAtual) return;
+  const verso = fichaCapa.classList.contains("virado") && fichaAtual.verso;
+  const img = telaDisco.querySelector("img");
+  img.src = "covers/" + (verso ? fichaAtual.verso : fichaAtual.img);
+  img.alt = `${verso ? "Contracapa" : "Capa"} de ${fichaAtual.titulo}`;
+  img.className = `pol-${parseInt(fichaAtual.fmt) || 12}`;
+  telaDisco.showModal();
+});
+telaDisco.querySelector(".tela-fechar").addEventListener("click", () => telaDisco.close());
+telaDisco.addEventListener("click", e => { if (e.target === telaDisco) telaDisco.close(); });
+// compartilhar (como no brstamps): painel do sistema quando existe (celular, Safari); senão, a lista de redes
+const compartilha = (() => {
+  const comp = fq(".compartilha"), botao = comp.querySelector(".ficha-compartilhar"), painel = comp.querySelector(".compartilha-painel");
+  const copiar = comp.querySelector(".compartilha-copiar"), rotulo = copiar.textContent;
+  const abre = sim => { painel.hidden = !sim; botao.setAttribute("aria-expanded", String(sim)); };
+  const dados = () => fichaAtual && {
+    url: new URL(`disco/${fichaAtual.slug}/`, location.href.split(/[?#]/)[0].replace(/[^/]*$/, "")).href,
+    texto: `${fichaAtual.titulo} — ${fichaAtual.nome} · Discografia do Futebol Brasileiro`,
+    img: new URL("covers/" + fichaAtual.img, location.href).href,
+  };
+  botao.addEventListener("click", async () => {
+    const d = dados(); if (!d) return;
+    if (navigator.share) { try { await navigator.share({title: d.texto, url: d.url}); } catch (e) {} return; }
+    const u = encodeURIComponent(d.url), t = encodeURIComponent(d.texto);
+    const links = {
+      whatsapp: `https://wa.me/?text=${t}%20${u}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+      x: `https://x.com/intent/post?text=${t}&url=${u}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+      pinterest: `https://www.pinterest.com/pin/create/button/?url=${u}&media=${encodeURIComponent(d.img)}&description=${t}`,
+      email: `mailto:?subject=${t}&body=${u}`,
+    };
+    painel.querySelectorAll("a[data-rede]").forEach(a => { a.href = links[a.dataset.rede]; });
+    abre(painel.hidden);
+  });
+  copiar.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(dados().url); copiar.textContent = "Link copiado"; } catch (e) {}
+    setTimeout(() => { copiar.textContent = rotulo; abre(false); }, 1200);
+  });
+  painel.addEventListener("click", e => { if (e.target.closest("a")) abre(false); });
+  document.addEventListener("click", e => { if (!painel.hidden && !comp.contains(e.target)) abre(false); });
+  comp.addEventListener("keydown", e => { if (e.key === "Escape" && !painel.hidden) { e.preventDefault(); e.stopPropagation(); abre(false); botao.focus(); } });
+  return {fecha: () => abre(false)};
+})();
+// link direto: ...#<código> abre a ficha
+function fichaPeloEndereco() {
+  const d = porSlug[decodeURIComponent(location.hash.slice(1))];
+  if (d && !(ficha.open && d === fichaAtual)) fichaAbre(d, d.el.querySelector(".disco-capa"));
+}
+addEventListener("hashchange", fichaPeloEndereco);
+fichaPeloEndereco();
 // menu hamburger: fecha ao clicar fora, ao escolher um item ou com Esc
 { const m = $(".menu-movel");
   document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; });
