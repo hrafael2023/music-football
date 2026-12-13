@@ -25,10 +25,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.34 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.35 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.35 | 13/12/2026 | Novo disco: Figueroa, "Patrão da Área" (Isaec CS-IGP-001), com contracapa |
 | v2.34 | 13/12/2026 | Busca por texto acima dos filtros, como na Discografia da Literatura (jogador, título, faixas, intérpretes, compositores, gravadora e código); dados do disco do Figueroa (Independente RA-001, faixas) |
 | v2.33 | 13/12/2026 | Ficha de cada disco num box, como na Discografia da Literatura: dados, intérprete, rotação e faixas por lado com compositores (do Discogs), Anterior/Próximo, tela cheia, compartilhar e link próprio (#código e disco/código/) |
 | v2.32 | 13/12/2026 | Três discos novos: Juary (Sarà Così) e Mazzola (José Altafini): Juventus Mia Senhora e La Rosa |
