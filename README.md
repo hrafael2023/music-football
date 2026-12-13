@@ -14,10 +14,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.29 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.30 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.30 | 13/12/2026 | Oito discos: Pelé (Perdão, Não Tem; O Mundo de Pelé), Garrincha (Pé Redondo) e homenagens a Zico (3), Romário e Sócrates |
 | v2.29 | 11/12/2026 | Cinco discos com músicas compostas por Pelé (Sérgio Mendes, Moacyr Franco, Jair Rodrigues, Wilson Simonal) |
 | v2.28 | 10/12/2026 | Dois discos novos nas homenagens: "Roberto Dinamite, A Emoção do Gol!" (RCA, 1984) e "As Favoritas de Zico" (RCA Victor) |
 | v2.27 | 10/12/2026 | Novo disco com música composta por jogador: Roberto Dinamite, "Vem Amor" no LP Na Empolgação dos Blocos de Embalo (RCA Camden, 1980) |
