@@ -6,6 +6,7 @@ Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriaçã
 - `index.html` — página única, sem dependências. Os discos ficam na lista `DISCOS` dentro do script.
 - `covers/` — capas dos discos.
 - `detalhes.js` — intérprete, rotação e faixas de cada disco (com os compositores), do Discogs, pela chave `dg`.
+  Ao mudar esse arquivo, troque o `?v=` do `<script src="detalhes.js?v=…">` no `index.html` pela nova versão.
 - `disco/<código>/` — uma página por disco, só para compartilhar (prévia com a capa); leva à ficha na home.
   Gerada por `python3 scripts/paginas.py` — rode de novo ao incluir ou mudar discos.
 
@@ -25,10 +26,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.40 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.41 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.41 | 13/12/2026 | O index pede `detalhes.js?v=<versão>`: faixas novas aparecem na hora, sem esperar o cache do navegador |
 | v2.40 | 13/12/2026 | Novo disco: Junior, "Uma Vez Flamengo, Sempre Flamengo" (Epic 184.393, 1996) |
 | v2.39 | 13/12/2026 | Capa de 7" com 200px no computador (76,3% do 12"), 10" proporcional (90,5%); 12" igual |
 | v2.38 | 13/12/2026 | Capas de 7" maiores (80% do 12", antes 70%) e de 10" proporcionais (92%, antes 88%); 12" igual |
