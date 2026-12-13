@@ -26,10 +26,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.41 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.42 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.42 | 13/12/2026 | Contracapas de 40 discos, do Discogs (recortadas e endireitadas quando a foto estava torta ou com fundo) |
 | v2.41 | 13/12/2026 | O index pede `detalhes.js?v=<versão>`: faixas novas aparecem na hora, sem esperar o cache do navegador |
 | v2.40 | 13/12/2026 | Novo disco: Junior, "Uma Vez Flamengo, Sempre Flamengo" (Epic 184.393, 1996) |
 | v2.39 | 13/12/2026 | Capa de 7" com 200px no computador (76,3% do 12"), 10" proporcional (90,5%); 12" igual |
