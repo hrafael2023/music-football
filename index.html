@@ -218,6 +218,7 @@ button{font:inherit;color:inherit}
   <div class="vista">
     <label class="ordenar"><span class="rot">Ordenar</span>
       <select id="f-ord">
+        <option value="padrao" hidden>Selecione</option>
         <option value="antigo">Mais antigo</option>
         <option value="recente">Mais recente</option>
         <option value="alfa">Ordem alfabética</option>
@@ -243,59 +244,60 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.30 · 13/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.31 · 13/12/2026</a>
 </div></footer>
 
 <script>
 const DISCOS = [
-  {img:"01.jpg", nome:"Jairzinho", titulo:"Jair da Bola", ano:"1971", fmt:'7"', grav:"RCA Victor", cod:"LC-6694", dg:12010431},
-  {img:"02.jpg", nome:"Junior", titulo:"Voa Canarinho", ano:"1982", fmt:'7"', grav:"RCA Especial", cod:"101.0862", dg:9801062},
-  {img:"03.jpg", nome:"Marinho", titulo:"Eu Sou Assim", ano:"1975", fmt:'7"', grav:"Copacabana", cod:"CS-1650", dg:9350279},
-  {img:"04.jpg", nome:"Nunes", titulo:"Nunes e a Banda Ultraleve", ano:"1989", fmt:'12"', grav:"RGE", cod:"303.6173", dg:16024370},
   {img:"05.jpg", nome:"Pelé", titulo:"Moleque Danado", ano:"1979", fmt:'7"', grav:"Som Livre", cod:"401.6147", dg:9059767},
-  {img:"06.jpg", nome:"Sócrates", titulo:"Casa de Caboclo", ano:"1980", fmt:'12"', grav:"RCA Victor", cod:"103.0346", dg:7413142},
   {img:"07.jpg", nome:"Escurinho", titulo:"O Lance", ano:null, fmt:'7"', grav:"LCM Discos", cod:"LCM-011", dg:16541643},
+  {img:"14.jpg", nome:"Junior", titulo:"Macarrão com Feijoada", ano:"1985", fmt:'7"', grav:"Odeon", cod:"9951 972", dg:3242542},
+  {img:"03.jpg", nome:"Marinho", titulo:"Eu Sou Assim", ano:"1975", fmt:'7"', grav:"Copacabana", cod:"CS-1650", dg:9350279},
+  {img:"11.jpg", nome:"Pelé", titulo:"Tabelinha (c/ Elis Regina)", ano:"1970", fmt:'7"', grav:"Philips", cod:"365.291 PB", dg:8394538},
+  {img:"13.jpg", nome:"Pelé", titulo:"Meu Mundo é uma Bola", ano:"1977", fmt:'7"', grav:"Atlantic", cod:"ATL 11023", dg:12176552},
   {img:"08.jpg", nome:"Figueroa", titulo:"A Grande Atração", ano:"1975", fmt:'7"'},
   {img:"09.jpg", nome:"Zico", titulo:"Batuquê de Praia (c/ Fagner)", ano:"1982", fmt:'7"', grav:"CBS", cod:"43.092", dg:5781908},
-  {img:"10.jpg", nome:"Junior", titulo:"Vibrar de Novo", ano:"1984", fmt:'12"', grav:"Odeon", cod:"31C 052 420343Z", dg:5774791},
-  {img:"11.jpg", nome:"Pelé", titulo:"Tabelinha (c/ Elis Regina)", ano:"1970", fmt:'7"', grav:"Philips", cod:"365.291 PB", dg:8394538},
-  {img:"12.jpg", nome:"Sócrates", titulo:"Couro de Boi", ano:"1980", fmt:'7"', grav:"RCA Victor", cod:"102.0295", dg:23092799},
-  {img:"13.jpg", nome:"Pelé", titulo:"Meu Mundo é uma Bola", ano:"1977", fmt:'7"', grav:"Atlantic", cod:"ATL 11023", dg:12176552},
-  {img:"14.jpg", nome:"Junior", titulo:"Macarrão com Feijoada", ano:"1985", fmt:'7"', grav:"Odeon", cod:"9951 972", dg:3242542},
+  {img:"39.jpg", nome:"Pelé", titulo:"Canção de Natal (LP O Mundo de Pelé)", ano:"1969", fmt:'12"', grav:"Museu da Imagem e do Som", cod:"MIS 018", dg:4691653},
+  {img:"19.jpg", nome:"Raul Plassmann", titulo:"Eu Te Amo, Tu Me Amas", ano:null, fmt:'7"', grav:"Bemol", cod:"BMCS-625", dg:38738466},
+  {img:"02.jpg", nome:"Junior", titulo:"Voa Canarinho", ano:"1982", fmt:'7"', grav:"RCA Especial", cod:"101.0862", dg:9801062},
+  {img:"38.jpg", nome:"Pelé", titulo:"Perdão, Não Tem (c/ Elis Regina)", ano:"1971", fmt:'7"', grav:"Philips", cod:"6069 010", dg:10244305},
+  {img:"18.jpg", nome:"Junior", titulo:"Tem Que Arrebentar!", ano:"1990", fmt:'12"', grav:"EMI", cod:"064 794144 1", dg:10667142},
+  {img:"27.jpg", nome:"Sócrates", titulo:"Peguei um Ita no Norte", ano:"1982", fmt:'7"', grav:"RCA", cod:"102.0368", dg:39231735},
+  {img:"06.jpg", nome:"Sócrates", titulo:"Casa de Caboclo", ano:"1980", fmt:'12"', grav:"RCA Victor", cod:"103.0346", dg:7413142},
+  {img:"01.jpg", nome:"Jairzinho", titulo:"Jair da Bola", ano:"1971", fmt:'7"', grav:"RCA Victor", cod:"LC-6694", dg:12010431},
+  {img:"04.jpg", nome:"Nunes", titulo:"Nunes e a Banda Ultraleve", ano:"1989", fmt:'12"', grav:"RGE", cod:"303.6173", dg:16024370},
   {img:"15.jpg", nome:"Pelé", titulo:"Pacto Moral", ano:"1989", fmt:'7"', grav:"Som Livre", cod:"400.0001", dg:27856164},
   {img:"16.jpg", nome:"Junior", titulo:"Junior", ano:"1984", fmt:'12"', grav:"RCA Victor", cod:"103.0565", dg:12575098},
   {img:"17.jpg", nome:"Serginho", titulo:"Camisa 9", ano:"1983", fmt:'12"', grav:"Independente", cod:"803.024", dg:27295725},
-  {img:"18.jpg", nome:"Junior", titulo:"Tem Que Arrebentar!", ano:"1990", fmt:'12"', grav:"EMI", cod:"064 794144 1", dg:10667142},
-  {img:"19.jpg", nome:"Raul Plassmann", titulo:"Eu Te Amo, Tu Me Amas", ano:null, fmt:'7"', grav:"Bemol", cod:"BMCS-625", dg:38738466},
-  {img:"27.jpg", nome:"Sócrates", titulo:"Peguei um Ita no Norte", ano:"1982", fmt:'7"', grav:"RCA", cod:"102.0368", dg:39231735},
-  {img:"38.jpg", nome:"Pelé", titulo:"Perdão, Não Tem (c/ Elis Regina)", ano:"1971", fmt:'7"', grav:"Philips", cod:"6069 010", dg:10244305},
-  {img:"39.jpg", nome:"Pelé", titulo:"Canção de Natal (LP O Mundo de Pelé)", ano:"1969", fmt:'12"', grav:"Museu da Imagem e do Som", cod:"MIS 018", dg:4691653},
   {img:"28.jpg", nome:"Tite", titulo:"O Crack-Cantor", ano:"1963", fmt:'7"', grav:"Discos Desportivos", cod:"DD-8", dg:17467108},
-  {extra:"comp", img:"20.jpg", nome:"Garrincha", titulo:"Elza Soares - Receita de Balanço", ano:"1964", fmt:'7"', grav:"Odeon", cod:"7B-066", dg:13551006},
-  {extra:"comp", img:"40.jpg", nome:"Garrincha", titulo:"Elza Soares - Pé Redondo (LP Um Show de Elza)", ano:"1965", fmt:'12"', grav:"Odeon", cod:"MOFB 3420", dg:2012136},
+  {img:"12.jpg", nome:"Sócrates", titulo:"Couro de Boi", ano:"1980", fmt:'7"', grav:"RCA Victor", cod:"102.0295", dg:23092799},
+  {img:"10.jpg", nome:"Junior", titulo:"Vibrar de Novo", ano:"1984", fmt:'12"', grav:"Odeon", cod:"31C 052 420343Z", dg:5774791},
   {extra:"comp", img:"30.jpg", nome:"Roberto Dinamite", titulo:"Coro dos Blocos - Vem Amor (LP Na Empolgação dos Blocos de Embalo)", ano:"1980", fmt:'12"', grav:"RCA Camden", cod:"107.0318", dg:8870067},
   {extra:"comp", img:"33.jpg", nome:"Pelé", titulo:"Sérgio Mendes - Meu Mundo É uma Bola, Cidade Grande, Nascimento e Voltando a Bauru (LP Pelé, trilha do filme)", ano:"1977", fmt:'12"', grav:"Atlantic", cod:"SD 18231", dg:434767},
-  {extra:"comp", img:"34.jpg", nome:"Pelé", titulo:"Moacyr Franco - Pelé Agradece (LP Moacyr Especial)", ano:"1971", fmt:'12"', grav:"Copacabana", cod:"CLP-11664", dg:8857608},
   {extra:"comp", img:"35.jpg", nome:"Pelé", titulo:"Moacyr Franco - Pior É Não Ter por Quem Chorar (LP Moacyr Franco Show)", ano:"1970", fmt:'12"', grav:"Copacabana", cod:"CLP 11.595", dg:12541454},
-  {extra:"comp", img:"36.jpg", nome:"Pelé", titulo:"Jair Rodrigues - Recado à Criança (LP Jair)", ano:"1968", fmt:'12"', grav:"Philips", cod:"R 765.028 L", dg:9148625},
+  {extra:"comp", img:"40.jpg", nome:"Garrincha", titulo:"Elza Soares - Pé Redondo (LP Um Show de Elza)", ano:"1965", fmt:'12"', grav:"Odeon", cod:"MOFB 3420", dg:2012136},
+  {extra:"comp", img:"20.jpg", nome:"Garrincha", titulo:"Elza Soares - Receita de Balanço", ano:"1964", fmt:'7"', grav:"Odeon", cod:"7B-066", dg:13551006},
   {extra:"comp", img:"37.jpg", nome:"Pelé", titulo:"Wilson Simonal - Gosto Tanto de Você (LP Alegria, Alegria Vol. 2)", ano:"1968", fmt:'12"', grav:"Odeon", cod:"MOFB 3547", dg:1677176},
-  {extra:"capa", img:"21.jpg", nome:"Neto", titulo:"Tom Zé & Gereba", ano:"1990", fmt:'12"', grav:"Independente", cod:"521.404.183", dg:5677470},
-  {extra:"capa", img:"22.jpg", nome:"Falcão", titulo:"Jorge Ben - L’Ottavo Re di Roma", ano:"1983", fmt:'7"', grav:"CGD", cod:"CGD 10462", dg:2792897},
-  {extra:"capa", img:"23.png", nome:"Pelé", titulo:"Wilson Miranda - Obrigado Pelé", ano:"1971", fmt:'7"', grav:"RCA Victor", cod:"LC-6703", dg:26046187},
-  {extra:"capa", img:"24.jpg", nome:"Rivelino", titulo:"O Canto Paracambi do Curió", ano:null, fmt:'7"', grav:"Tapecar", cod:"CS-CURIÓ-001", dg:21367144},
-  {extra:"capa", img:"25.jpg", nome:"Tostão", titulo:"Milton Nascimento - Trilha do filme Tostão, a Fera de Ouro", ano:"1970", fmt:'12"', grav:"Odeon", cod:"7BD-1202", dg:4266399},
-  {extra:"capa", img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"', grav:"Mantra Records", cod:"MAN 818", dg:5552573},
-  {extra:"capa", img:"29.jpg", nome:"Garrincha", titulo:"Glevis Miranda - Obrigado Mané", ano:"1983", fmt:'7"', grav:"O Discolino", cod:"811 635-7 1", dg:17380855},
-  {extra:"capa", img:"31.jpg", nome:"Roberto Dinamite", titulo:"Vários - Roberto Dinamite, A Emoção do Gol!", ano:"1984", fmt:'12"', grav:"RCA", cod:"109.0124", dg:8665699},
-  {extra:"capa", img:"32.jpg", nome:"Zico", titulo:"Vários - As Favoritas de Zico", ano:null, fmt:'12"', grav:"RCA Victor", cod:"103.0295", dg:17877586},
-  {extra:"capa", img:"41.jpg", nome:"Zico", titulo:"Franco e Mimmo & Guiomar - Zico", ano:"1984", fmt:'7"', grav:"Duck Gold", cod:"GDNP 004", dg:11987659},
-  {extra:"capa", img:"42.jpg", nome:"Zico", titulo:"Udinho - Arriva Zico", ano:"1983", fmt:'7"', grav:"G & G Records", cod:"GG 0039", dg:6685185},
-  {extra:"capa", img:"45.jpg", nome:"Zico", titulo:"Blue Aquarius - Zico Zig-Zag", ano:"1983", fmt:'7"', grav:"Studio Records", cod:"MS 2010", dg:9172550},
+  {extra:"comp", img:"36.jpg", nome:"Pelé", titulo:"Jair Rodrigues - Recado à Criança (LP Jair)", ano:"1968", fmt:'12"', grav:"Philips", cod:"R 765.028 L", dg:9148625},
+  {extra:"comp", img:"34.jpg", nome:"Pelé", titulo:"Moacyr Franco - Pelé Agradece (LP Moacyr Especial)", ano:"1971", fmt:'12"', grav:"Copacabana", cod:"CLP-11664", dg:8857608},
   {extra:"capa", img:"43.jpg", nome:"Romário", titulo:"Depth Charge - Romario", ano:"1998", fmt:'12"', grav:"D.C. Recordings", cod:"DC22", dg:60592},
+  {extra:"capa", img:"29.jpg", nome:"Garrincha", titulo:"Glevis Miranda - Obrigado Mané", ano:"1983", fmt:'7"', grav:"O Discolino", cod:"811 635-7 1", dg:17380855},
+  {extra:"capa", img:"23.png", nome:"Pelé", titulo:"Wilson Miranda - Obrigado Pelé", ano:"1971", fmt:'7"', grav:"RCA Victor", cod:"LC-6703", dg:26046187},
+  {extra:"capa", img:"32.jpg", nome:"Zico", titulo:"Vários - As Favoritas de Zico", ano:null, fmt:'12"', grav:"RCA Victor", cod:"103.0295", dg:17877586},
+  {extra:"capa", img:"25.jpg", nome:"Tostão", titulo:"Milton Nascimento - Trilha do filme Tostão, a Fera de Ouro", ano:"1970", fmt:'12"', grav:"Odeon", cod:"7BD-1202", dg:4266399},
+  {extra:"capa", img:"41.jpg", nome:"Zico", titulo:"Franco e Mimmo & Guiomar - Zico", ano:"1984", fmt:'7"', grav:"Duck Gold", cod:"GDNP 004", dg:11987659},
+  {extra:"capa", img:"31.jpg", nome:"Roberto Dinamite", titulo:"Vários - Roberto Dinamite, A Emoção do Gol!", ano:"1984", fmt:'12"', grav:"RCA", cod:"109.0124", dg:8665699},
+  {extra:"capa", img:"42.jpg", nome:"Zico", titulo:"Udinho - Arriva Zico", ano:"1983", fmt:'7"', grav:"G & G Records", cod:"GG 0039", dg:6685185},
+  {extra:"capa", img:"21.jpg", nome:"Neto", titulo:"Tom Zé & Gereba", ano:"1990", fmt:'12"', grav:"Independente", cod:"521.404.183", dg:5677470},
+  {extra:"capa", img:"45.jpg", nome:"Zico", titulo:"Blue Aquarius - Zico Zig-Zag", ano:"1983", fmt:'7"', grav:"Studio Records", cod:"MS 2010", dg:9172550},
+  {extra:"capa", img:"24.jpg", nome:"Rivelino", titulo:"O Canto Paracambi do Curió", ano:null, fmt:'7"', grav:"Tapecar", cod:"CS-CURIÓ-001", dg:21367144},
   {extra:"capa", img:"44.jpg", nome:"Sócrates", titulo:"El V and the Gardenhouse - El Doctor & Tamarita", ano:"2017", fmt:'12"', grav:"Tropical Diaspora Records", cod:"TDR008", dg:10980384},
+  {extra:"capa", img:"26.jpg", nome:"Dirceu", titulo:"Mauro Farina - Ciao Amigo", ano:"1983", fmt:'7"', grav:"Mantra Records", cod:"MAN 818", dg:5552573},
+  {extra:"capa", img:"22.jpg", nome:"Falcão", titulo:"Jorge Ben - L’Ottavo Re di Roma", ano:"1983", fmt:'7"', grav:"CGD", cod:"CGD 10462", dg:2792897},
 ];
 
-const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all", grav:"all"};
+DISCOS.forEach((d, i) => { d.pos = i; });
+const state = {ord:"padrao", ano:"all", fmt:"all", pl:"all", grav:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
@@ -399,7 +401,7 @@ function combo(sel) {
     + `<div class="combo-lista" role="listbox" aria-label="${nome}"></div>`;
   const lista = painel.querySelector(".combo-lista");
   const filtro = painel.querySelector(".combo-filtro");
-  [...sel.options].forEach(o => {
+  [...sel.options].filter(o => !o.hidden).forEach(o => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "combo-op"; b.setAttribute("role", "option"); b.dataset.valor = o.value;
     b.innerHTML = `<span>${esc(o.dataset.nome || o.textContent)}</span>${o.dataset.n ? `<span class="combo-n">${o.dataset.n}</span>` : ""}`;
@@ -462,7 +464,9 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
 
 // ordem: ano (sem ano no fim) ou nome do jogador; desempate por nome e título
 const cmpTxt = (a, b) => a.localeCompare(b, "pt-BR");
+// ordem padrão: fixa, sorteada uma vez (a ordem da lista DISCOS acima); discos novos entram no fim de cada seção
 const ORDENS = {
+  padrao:  (a, b) => a.pos - b.pos,
   antigo:  (a, b) => (!a.ano - !b.ano) || cmpTxt(a.ano || "", b.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
   recente: (a, b) => (!a.ano - !b.ano) || cmpTxt(b.ano || "", a.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
   alfa:    (a, b) => cmpTxt(a.nome, b.nome) || cmpTxt(a.ano || "9999", b.ano || "9999") || cmpTxt(a.titulo, b.titulo),
@@ -509,7 +513,7 @@ function apply() {
   $("#f-grav").value = state.grav;
   syncs.forEach(f => f());
   const q = new URLSearchParams();
-  if (state.ord !== "antigo") q.set("ordem", state.ord);
+  if (state.ord !== "padrao") q.set("ordem", state.ord);
   if (state.ano !== "all") q.set("ano", state.ano);
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
   if (state.pl !== "all") q.set("jogador", state.pl);

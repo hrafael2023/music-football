@@ -8,16 +8,17 @@ Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriaçã
 
 Filtros por ano, formato (Todos, 7", 12"), jogador e gravadora; a seleção fica na URL (ex.: `?ano=1984&formato=12&jogador=Junior&gravadora=Odeon`).
 
-Gravadora (`grav`), código do disco (`cod`) e número do lançamento no Discogs (`dg`) vêm do [Discogs](https://www.discogs.com); o `dg` fica no dado para consulta, sem link no site. A ordem também: `?ordem=recente` ou `?ordem=alfa`.
+Gravadora (`grav`), código do disco (`cod`) e número do lançamento no Discogs (`dg`) vêm do [Discogs](https://www.discogs.com); o `dg` fica no dado para consulta, sem link no site. A ordem também: `?ordem=antigo`, `?ordem=recente` ou `?ordem=alfa`. Sem `ordem`, vale a ordem padrão: a da lista `DISCOS`, sorteada uma vez e fixa; discos novos entram no fim da sua seção.
 
 Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `DISCOS`. O formato (`fmt`) pode ser `7"`, `10"` ou `12"`; a capa é desenhada em escala (12" = 100%, 10" = 88%, 7" = 70%) e o formato aparece sozinho no filtro.
 
 ## Versões
 
-A versão aparece no rodapé (`v2.30 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.31 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.31 | 13/12/2026 | Ordem padrão fixa, sorteada uma vez (como na Discografia da Literatura); Ordenar abre com "Selecione" |
 | v2.30 | 13/12/2026 | Oito discos: Pelé (Perdão, Não Tem; O Mundo de Pelé), Garrincha (Pé Redondo) e homenagens a Zico (3), Romário e Sócrates |
 | v2.29 | 11/12/2026 | Cinco discos com músicas compostas por Pelé (Sérgio Mendes, Moacyr Franco, Jair Rodrigues, Wilson Simonal) |
 | v2.28 | 10/12/2026 | Dois discos novos nas homenagens: "Roberto Dinamite, A Emoção do Gol!" (RCA, 1984) e "As Favoritas de Zico" (RCA Victor) |
