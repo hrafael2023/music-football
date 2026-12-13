@@ -21,14 +21,15 @@ Filtros por ano, formato (Todos, 7", 12"), jogador e gravadora; a seleção fica
 
 Gravadora (`grav`), código do disco (`cod`) e número do lançamento no Discogs (`dg`) vêm do [Discogs](https://www.discogs.com); o `dg` fica no dado para consulta, sem link no site. A ordem também: `?ordem=antigo`, `?ordem=recente` ou `?ordem=alfa`. Sem `ordem`, vale a ordem padrão: a da lista `DISCOS`, sorteada uma vez e fixa; discos novos entram no fim da sua seção.
 
-Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `DISCOS`. O formato (`fmt`) pode ser `7"`, `10"` ou `12"`; a capa é desenhada em escala (12" = 100%, 10" = 92%, 7" = 80%) e o formato aparece sozinho no filtro.
+Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `DISCOS`. O formato (`fmt`) pode ser `7"`, `10"` ou `12"`; a capa é desenhada em escala (12" = 100%, 10" = 90,5%, 7" = 76,3%) e o formato aparece sozinho no filtro.
 
 ## Versões
 
-A versão aparece no rodapé (`v2.38 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.39 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.39 | 13/12/2026 | Capa de 7" com 200px no computador (76,3% do 12"), 10" proporcional (90,5%); 12" igual |
 | v2.38 | 13/12/2026 | Capas de 7" maiores (80% do 12", antes 70%) e de 10" proporcionais (92%, antes 88%); 12" igual |
 | v2.37 | 13/12/2026 | Ficha: ao abrir, o foco fica na própria caixa e não marca mais o botão Compartilhar ao navegar com as setas |
 | v2.36 | 13/12/2026 | Novo disco: Figueroa, "Marcha del Mundial" (EMI Chile 32C 006-440360, 1982), com contracapa |
