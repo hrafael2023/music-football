@@ -180,6 +180,7 @@ button{font:inherit;color:inherit}
 /* ---------- ficha do disco (box), como a do brstamps ---------- */
 dialog.ficha{width:min(1120px,calc(100vw - 32px));height:min(820px,calc(100dvh - 32px));max-width:none;max-height:calc(100dvh - 32px);
   padding:0;overflow:hidden;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(10,20,15,.25)}
+dialog.ficha:focus{outline:none}
 dialog.ficha::backdrop{background:rgba(14,22,20,.55);backdrop-filter:blur(3px)}
 /* topo e rodapé fixos; só o conteúdo do meio rola */
 dialog.ficha[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;animation:abre .22s ease-out}
@@ -360,10 +361,10 @@ dialog.tela-disco img.pol-7{--k:.7}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.36 · 13/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.37 · 13/12/2026</a>
 </div></footer>
 
-<dialog class="ficha" aria-labelledby="ficha-titulo">
+<dialog class="ficha" aria-labelledby="ficha-titulo" tabindex="-1">
   <div class="ficha-topo">
     <div>
       <p class="rotulo ficha-rotulo"></p>
@@ -803,7 +804,8 @@ function fichaAbre(d, origem) {
   if (!d) return;
   fichaOrigem = origem || null;
   fichaMostra(d);
-  if (!ficha.open) ficha.showModal();
+  // o foco vai para a própria caixa, não para o primeiro botão (Compartilhar): as setas trocam de disco sem marcar nenhum botão
+  if (!ficha.open) { ficha.showModal(); ficha.focus({preventScroll: true}); }
 }
 function fichaPasso(k) {
   const o = visiveis(), n = o.indexOf(fichaAtual) + k;

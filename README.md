@@ -25,10 +25,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.36 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.37 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.37 | 13/12/2026 | Ficha: ao abrir, o foco fica na própria caixa e não marca mais o botão Compartilhar ao navegar com as setas |
 | v2.36 | 13/12/2026 | Novo disco: Figueroa, "Marcha del Mundial" (EMI Chile 32C 006-440360, 1982), com contracapa |
 | v2.35 | 13/12/2026 | Novo disco: Figueroa, "Patrão da Área" (Isaec CS-IGP-001), com contracapa |
 | v2.34 | 13/12/2026 | Busca por texto acima dos filtros, como na Discografia da Literatura (jogador, título, faixas, intérpretes, compositores, gravadora e código); dados do disco do Figueroa (Independente RA-001, faixas) |
