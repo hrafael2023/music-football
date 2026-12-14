@@ -10,6 +10,9 @@ Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriaçã
 - `disco/<código>/` — uma página por disco, só para compartilhar (prévia com a capa); leva à ficha na home.
 - `og/` — imagens de compartilhamento (1200×630): `og/<código>.jpg` para cada disco (capa, jogador, título, gravadora · código · ano · formato) e `og/site.jpg` para a home.
   Páginas e imagens são geradas por `python3 scripts/paginas.py` (precisa do Pillow) — rode de novo ao incluir ou mudar discos.
+- `en/` — a versão em inglês (menu PT/EN no topo, como no brstamps): `en/index.html` é gerado a partir do `index.html` por
+  `python3 scripts/ingles.py` (rode de novo a cada mudança no `index.html`; os textos traduzidos ficam no próprio script) e
+  `en/disco/<código>/` sai do `paginas.py`, com a prévia em inglês.
 
 Um clique no disco abre a ficha num box (como na Discografia da Literatura): jogador, intérprete, gravadora,
 código, ano, formato, rotação e faixas por lado, com os compositores; a faixa composta pelo jogador fica em negrito.
@@ -27,10 +30,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.48 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.49 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.49 | 14/12/2026 | Versão em inglês (en/) e menu PT/EN no topo, como no brstamps; ao trocar de idioma, a busca, os filtros e o disco aberto continuam. Páginas de compartilhamento em inglês (en/disco/) e imagem OG da home em inglês |
 | v2.48 | 13/12/2026 | Imagens de compartilhamento (OG, 1200×630) para cada disco e para a home; a home ganhou as tags og:/twitter:. Corrigido “None” no título das páginas dos discos coletivos |
 | v2.47 | 13/12/2026 | Vida e Glória de Pelé: selo do disco na horizontal e capa da revista Manchete como terceira imagem da ficha (campo `revista:"NN-c.jpg"`, com miniatura própria e tela cheia) |
 | v2.46 | 13/12/2026 | Canção de Natal: o LP O Mundo de Pelé (MIS 018) foi trocado pelo compacto que tem a faixa, encartado na revista Manchete (Vida e Glória de Pelé, Documento Histórico, 1971). Sem capa: fotos do disco recortadas em círculo sobre fundo branco |

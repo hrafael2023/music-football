@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = "https://hrafael2023.github.io/music-football/"
 NOME = "Discografia do Futebol Brasileiro"
+NOME_EN = "Brazilian Football Discography"
 
 def slug(t):
     t = "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn").lower()
@@ -82,7 +83,7 @@ def og_disco(d, nomes, destino):
     dr.text((x, 530), quebra(dr, meta, fm, larg, 1)[0], font=fm, fill=MUTED)
     img.save(destino, quality=86, optimize=True)
 
-def og_site(capas, total, destino):
+def og_site(capas, total, destino, en=False):
     img = Image.new("RGB", (W, H), TILE); dr = ImageDraw.Draw(img)
     lado, gap, x0, y0 = 160, 18, 640, 54
     for i, arq in enumerate(capas[:9]):
@@ -90,19 +91,25 @@ def og_site(capas, total, destino):
         cx, cy = x0 + (i % 3) * (lado + gap), y0 + (i // 3) * (lado + gap)
         img.paste(im, (cx + (lado - im.width) // 2, cy + (lado - im.height) // 2))
     x = 60
-    dr.text((x, 120), "DISCOS DE 7” E 12”", font=fonte("bold", 19), fill=ACCENT)
+    rot, l1, l2, sub, nd = (("7” AND 12” RECORDS", "Brazilian Football", "Discography",
+        "Recordings by players, songs they wrote and albums in which artists celebrate their idols.", "records") if en else
+        ("DISCOS DE 7” E 12”", "Discografia do", "Futebol Brasileiro",
+        "Gravações de jogadores, faixas compostas por eles e álbuns em que artistas celebram seus ídolos.", "discos"))
+    dr.text((x, 120), rot, font=fonte("bold", 19), fill=ACCENT)
     fj = fonte("bold", 62)
-    dr.text((x, 160), "Discografia do", font=fj, fill=INK); dr.text((x, 236), "Futebol Brasileiro", font=fj, fill=INK)
+    dr.text((x, 160), l1, font=fj, fill=INK); dr.text((x, 236), l2, font=fj, fill=INK)
     ft = fonte("medium", 26); y = 342
-    for l in quebra(dr, "Gravações de jogadores, faixas compostas por eles e álbuns em que artistas celebram seus ídolos.", ft, 520, 3):
+    for l in quebra(dr, sub, ft, 520, 3):
         dr.text((x, y), l, font=ft, fill=INK2); y += 38
-    dr.text((x, 520), f"{total} discos", font=fonte("regular", 22), fill=MUTED)
+    dr.text((x, 520), f"{total} {nd}", font=fonte("regular", 22), fill=MUTED)
     img.save(destino, quality=86, optimize=True)
 
 src = (RAIZ / "index.html").read_text(encoding="utf-8")
 bloco = src[src.index("const DISCOS = ["):src.index("];", src.index("const DISCOS = ["))]
 saida = RAIZ / "disco"
 shutil.rmtree(saida, ignore_errors=True)
+saida_en = RAIZ / "en" / "disco"
+shutil.rmtree(saida_en, ignore_errors=True)
 pasta_og = RAIZ / "og"
 shutil.rmtree(pasta_og, ignore_errors=True); pasta_og.mkdir()
 n, capas = 0, []
@@ -141,8 +148,38 @@ for linha in bloco.splitlines():
 <body><p><a href="../../#{s}">{e(tit)}</a></p></body>
 </html>
 """, encoding="utf-8")
+    # a mesma página em inglês (en/disco/<slug>/), que leva à ficha na home em inglês
+    tit_en = f'{d["titulo"]} — {d["nome"] if len(nomes) <= 3 else nomes[0] + " and " + str(len(nomes) - 1) + " other players"}'
+    desc_en = " · ".join(x for x in (d["grav"], d["cod"], d["ano"]) if x) or NOME_EN
+    (saida_en / s).mkdir(parents=True)
+    (saida_en / s / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(tit_en)} · {NOME_EN}</title>
+<meta name="description" content="{e(desc_en)}">
+<meta property="og:type" content="music.album">
+<meta property="og:site_name" content="{NOME_EN}">
+<meta property="og:title" content="{e(tit_en)}">
+<meta property="og:description" content="{e(desc_en)}">
+<meta property="og:url" content="{SITE}en/disco/{s}/">
+<meta property="og:image" content="{SITE}og/{s}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(tit_en)}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}en/#{s}">
+<meta http-equiv="refresh" content="0; url=../../#{s}">
+<script>location.replace("../../#{s}");</script>
+</head>
+<body><p><a href="../../#{s}">{e(tit_en)}</a></p></body>
+</html>
+""", encoding="utf-8")
     og_disco(d, nomes, pasta_og / f"{s}.jpg")
     if "extra:" not in linha and len(capas) < 9: capas.append(d["img"])
     n += 1
 og_site(capas, n, pasta_og / "site.jpg")
-print(f"{n} páginas em disco/ e {n + 1} imagens em og/")
+og_site(capas, n, pasta_og / "site-en.jpg", en=True)
+print(f"{n} páginas em disco/ e em en/disco/, {n + 2} imagens em og/")
