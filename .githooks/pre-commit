@@ -1,0 +1,12 @@
+#!/bin/sh
+# Mantém a versão em inglês em dia: a cada commit, se o index.html mudou, gera de novo en/index.html
+# (scripts/ingles.py) e as páginas de compartilhamento/imagens OG (scripts/paginas.py), e põe tudo no commit.
+# Se um texto em português mudou e não tem tradução, o commit para e o ingles.py diz qual.
+# Ativar num clone novo: git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+if git diff --cached --name-only | grep -qx 'index.html'; then
+  python3 scripts/ingles.py
+  python3 scripts/paginas.py
+  git add en og disco
+fi

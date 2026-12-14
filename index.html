@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
 .menu-movel nav a{padding:16px var(--gutter);border-top:1px solid var(--line);font-size:16px;color:var(--ink);text-decoration:none}
 .menu-movel nav a[aria-current]{font-weight:700}
 /* título no topo: aparece quando o título da home sai da tela, sob o cabeçalho */
-.topo-titulo{display:block;order:-1;min-width:0;font-weight:700;font-size:min(20px,calc((100vw - 214px) / 16.4));line-height:1.2;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;
+.topo-titulo{display:block;order:-1;min-width:0;font-weight:700;font-size:min(20px,calc((100vw - 214px) / 16.4));line-height:1.2;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;padding-right:.06em;
   background:linear-gradient(90deg,#009c3b 0%,#6dbb1e 50%,#f2c200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .topo.com-titulo .topo-titulo{opacity:1;visibility:visible}
@@ -98,7 +98,7 @@ button{font:inherit;color:inherit}
 .capa{border:1px solid var(--line);margin-top:16px;padding:clamp(28px,5vw,56px) clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
 .rotulo{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .capa h1{margin:0;font-weight:700;line-height:.9;font-size:clamp(44px,7vw,96px);letter-spacing:-.045em;
-  width:fit-content;max-width:100%;padding-bottom:.08em;
+  width:fit-content;max-width:100%;padding:0 .08em .08em 0;margin-right:-.08em;
   background:linear-gradient(90deg,#009c3b 0%,#6dbb1e 50%,#f2c200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .capa p.sub{margin:16px 0 0;color:var(--ink-2);font-size:17px;max-width:46ch}
 .capa-num{text-align:right}
@@ -396,7 +396,7 @@ dialog.tela-disco img.pol-7{--k:.763}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.49 · 14/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.50 · 14/12/2026</a>
 </div></footer>
 
 <dialog class="ficha" aria-labelledby="ficha-titulo" tabindex="-1">

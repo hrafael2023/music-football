@@ -27,13 +27,15 @@ Filtros por ano, formato (Todos, 7", 12"), jogador e gravadora; a seleção fica
 Gravadora (`grav`), código do disco (`cod`) e número do lançamento no Discogs (`dg`) vêm do [Discogs](https://www.discogs.com); o `dg` fica no dado para consulta, sem link no site. A ordem também: `?ordem=antigo`, `?ordem=recente` ou `?ordem=alfa`. Sem `ordem`, vale a ordem padrão: a da lista `DISCOS`, sorteada uma vez e fixa; discos novos entram no fim da sua seção.
 
 Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `DISCOS`. O formato (`fmt`) pode ser `7"`, `10"` ou `12"`; a capa é desenhada em escala (12" = 100%, 10" = 90,5%, 7" = 76,3%) e o formato aparece sozinho no filtro.
+- `.githooks/pre-commit`: a cada commit que muda o `index.html`, gera de novo o `en/` e as páginas/imagens de compartilhamento (ative num clone novo com `git config core.hooksPath .githooks`). As regras para quem edita estão no `CLAUDE.md`.
 
 ## Versões
 
-A versão aparece no rodapé (`v2.49 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.50 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.50 | 14/12/2026 | Título com gradiente cobrindo a última letra (o “o” final não fica mais cortado). Versão em inglês automática: o commit gera o en/ a partir do português |
 | v2.49 | 14/12/2026 | Versão em inglês (en/) e menu PT/EN no topo, como no brstamps; ao trocar de idioma, a busca, os filtros e o disco aberto continuam. Páginas de compartilhamento em inglês (en/disco/) e imagem OG da home em inglês |
 | v2.48 | 13/12/2026 | Imagens de compartilhamento (OG, 1200×630) para cada disco e para a home; a home ganhou as tags og:/twitter:. Corrigido “None” no título das páginas dos discos coletivos |
 | v2.47 | 13/12/2026 | Vida e Glória de Pelé: selo do disco na horizontal e capa da revista Manchete como terceira imagem da ficha (campo `revista:"NN-c.jpg"`, com miniatura própria e tela cheia) |
