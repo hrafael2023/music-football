@@ -9,7 +9,7 @@ const DETALHES = {
   8394538: {"int": "Pelé e Elis Regina", "rpm": "33⅓", "lados": [["A", [["Vexamao"]]], ["B", [["Perdao, Nao Tem"]]]]},
   12176552: {"int": "Pelé", "rpm": "45", "lados": [["A", [["Meu Mundo É Uma Bola (My World Is A Ball)"]]], ["B", [["A Tristeza Do Adeus (The Sadness Of Goodbye)"]]]]},
   5781908: {"int": "Fagner e Zico", "rpm": "33⅓", "lados": [["A", [["Batuquê De Praia"]]], ["B", [["Cantos Do Rio"]]]]},
-  4691653: {"int": "Pelé", "lados": [["A", [["Depoimento De Pelé Para O Museu Da Imagem E Do Som"]]], ["B", [["Cont. Do Depoimento De Pelé Para O Museu Da Imagem E Do Som"], ["Mensagem Do Museu Da Imagem E Do Som, Dez Famosos Gols Da Carreira De Pelé E Apêlo A Favor Das Crianças E Velhos"]]]]},
+  6918996: {"int": "Pelé", "rpm": "33⅓", "jog": ["B1"], "lados": [["A", [["Depoimento de Edson Arantes do Nascimento (Pelé)"]]], ["B", [["Canção de Natal", "canta Pelé"], ["Gol n.º 1000", "narração de Waldir Amaral"], ["Os Gols de Pelé no Tri", "narração de Jorge Curi e Waldir Amaral"]]]]},
   38738466: {"int": "Raul Plassmann", "lados": [["A", [["Eu Te Amo, Tu Me Amas (I Love You, You Love Me)", "", "Harold Spina"]]], ["B", [["Vamos Cantar", "", "Carlos Imperial"]]]]},
   9801062: {"int": "Junior", "rpm": "33⅓", "lados": [["A", [["Povo Feliz", "", "Memeco, Nonô"]]], ["B", [["Pagode Da Seleção", "", "Alceu Maia, Junior"]]]]},
   10244305: {"int": "Pelé, Elis Regina e MPB4", "rpm": "33⅓", "lados": [["", [["Obrigado Pelé", "MPB4", "Miguel Gustavo"], ["Perdão, Não Tem", "Pelé, Elis Regina", "Edson Arantes Do Nascimento"]]]]},
