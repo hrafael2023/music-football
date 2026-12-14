@@ -171,6 +171,9 @@ button{font:inherit;color:inherit}
 .disco-fmt{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;font-weight:600}
 .disco-jog{margin:0;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
 .disco-tit{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+.mais-nomes{padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--accent);cursor:pointer;white-space:nowrap}
+.menos-nomes{padding:0 4px;border:0;background:none;font:inherit;font-weight:600;color:var(--accent);cursor:pointer}
+.mais-nomes:hover,.menos-nomes:hover{text-decoration:underline;text-underline-offset:3px}
 .disco-sel{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
 .disco-cod{font-family:var(--mono)}
 @media (max-width:520px){.disco-info{padding:12px 12px 16px}.disco-jog{font-size:15px}}
@@ -361,7 +364,7 @@ dialog.tela-disco img.pol-7{--k:.763}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.43 · 13/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.44 · 13/12/2026</a>
 </div></footer>
 
 <dialog class="ficha" aria-labelledby="ficha-titulo" tabindex="-1">
@@ -410,7 +413,7 @@ dialog.tela-disco img.pol-7{--k:.763}
   <img alt="" decoding="async">
   <button class="tela-fechar ficha-fechar" type="button" aria-label="Fechar tela cheia">×</button>
 </dialog>
-<script src="detalhes.js?v=2.41"></script>
+<script src="detalhes.js?v=2.44"></script>
 <script>
 const DISCOS = [
   {img:"05.jpg", verso:"05-b.jpg", nome:"Pelé", titulo:"Moleque Danado", ano:"1979", fmt:'7"', grav:"Som Livre", cod:"401.6147", dg:9059767},
@@ -442,6 +445,8 @@ const DISCOS = [
   {img:"49.jpg", verso:"49-b.jpg", nome:"Figueroa", titulo:"Patrão da Área", ano:null, fmt:'7"', grav:"Isaec Gravações & Produções", cod:"CS-IGP-001", dg:24945283},
   {img:"50.jpg", verso:"50-b.jpg", nome:"Figueroa", titulo:"Marcha del Mundial", ano:"1982", fmt:'7"', grav:"EMI", cod:"32C 006-440360", dg:14163358},
   {img:"51.jpg", nome:"Junior", titulo:"Uma Vez Flamengo, Sempre Flamengo", ano:"1996", fmt:'12"', grav:"Epic", cod:"184.393", dg:36584806},
+  {img:"52.jpg", verso:"52-b.jpg", jogadores:["Leão", "Carlos", "Paulo Victor", "Edson", "Leandro", "Oscar", "Edinho", "Mozer", "Junior", "Julio César", "Cerezo", "Elzo", "Alemão", "Sócrates", "Falcão", "Silas", "Miller", "Casagrande", "Careca", "Edvaldo", "Zico", "Dirceu", "Branco"], titulo:"O Mundo É Verde Amarelo", ano:"1986", fmt:'12"', grav:"Top Tape", cod:"TT-501.006", dg:28007166},
+  {img:"53.jpg", verso:"53-b.jpg", jogadores:["Carlos Alberto Torres", "Leão", "Rivelino"], titulo:"SOS Vidas - O Homem, Amigo do Homem", ano:"1985", fmt:'7"', grav:"Independente", cod:"SOS-V-1985", dg:36325222},
   {extra:"comp", img:"30.jpg", verso:"30-b.jpg", nome:"Roberto Dinamite", titulo:"Coro dos Blocos - Vem Amor (LP Na Empolgação dos Blocos de Embalo)", ano:"1980", fmt:'12"', grav:"RCA Camden", cod:"107.0318", dg:8870067},
   {extra:"comp", img:"33.jpg", verso:"33-b.jpg", nome:"Pelé", titulo:"Sérgio Mendes - Meu Mundo É uma Bola, Cidade Grande, Nascimento e Voltando a Bauru (LP Pelé, trilha do filme)", ano:"1977", fmt:'12"', grav:"Atlantic", cod:"SD 18231", dg:434767},
   {extra:"comp", img:"35.jpg", verso:"35-b.jpg", nome:"Pelé", titulo:"Moacyr Franco - Pior É Não Ter por Quem Chorar (LP Moacyr Franco Show)", ano:"1970", fmt:'12"', grav:"Copacabana", cod:"CLP 11.595", dg:12541454},
@@ -468,12 +473,15 @@ const DISCOS = [
 
 // slug: o código do disco (sem acentos, só letras, números e hífens); o link de cada disco é #<slug> e /disco/<slug>/
 const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// jogadores: um disco com vários jogadores conta para cada um (filtro, busca e ficha)
+const juntaNomes = l => l.length > 1 ? l.slice(0, -1).join(", ") + " & " + l[l.length - 1] : l[0];
+DISCOS.forEach(d => { d.lista = d.jogadores || [d.nome]; d.nome = juntaNomes(d.lista); });
 DISCOS.forEach((d, i) => { d.pos = i; d.slug = slug(d.cod || d.nome + " " + d.titulo); });
 // busca: sem acentos e sem maiúsculas; procura em jogador, título, faixas, intérpretes, compositores, gravadora e código
 const normB = t => String(t).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 DISCOS.forEach(d => {
   const x = DETALHES[d.dg || d.slug] || {}, faixas = (x.lados || []).flatMap(([, fs]) => fs.flat());
-  d.busca = " " + normB([d.nome, d.titulo, x.int || "", ...faixas, d.grav || "", d.cod || ""].join(" ")).replace(/[^\p{L}\p{N}]+/gu, " ") + " " + normB(d.cod || "").replace(/[^\p{L}\p{N}]+/gu, "") + " ";
+  d.busca = " " + normB([...d.lista, d.titulo, x.int || "", ...faixas, d.grav || "", d.cod || ""].join(" ")).replace(/[^\p{L}\p{N}]+/gu, " ") + " " + normB(d.cod || "").replace(/[^\p{L}\p{N}]+/gu, "") + " ";
 });
 // trechos entre aspas são buscados como palavras inteiras ("rio" não acha "Riograndense"); o resto, por pedaço de palavra
 function casaBusca(d) {
@@ -509,16 +517,38 @@ DISCOS.forEach(d => {
 
 // um clique no cartão abre a ficha do disco; na capa, Enter/Espaço também
 document.querySelectorAll(".grade").forEach(g => {
-  g.addEventListener("click", e => { const li = e.target.closest(".grade > li"); if (li) fichaAbre(DISCOS[li.dataset.i], li.querySelector(".disco-img")); });
+  g.addEventListener("click", e => { if (e.target.closest("button")) return; const li = e.target.closest(".grade > li"); if (li) fichaAbre(DISCOS[li.dataset.i], li.querySelector(".disco-img")); });
   g.addEventListener("keydown", e => {
     const c = e.target.closest(".disco-img"); if (!c || (e.key !== "Enter" && e.key !== " ")) return;
     e.preventDefault(); fichaAbre(DISCOS[c.closest("li").dataset.i], c);
   });
 });
 
+// vários jogadores: no máximo 2 linhas; o que não cabe vira "+ N jogadores", que abre a lista toda (e "−" volta)
+function cabeJog(d) {
+  const p = d.el.querySelector(".disco-jog");
+  if (d.lista.length < 2 || d.el.hidden || p.dataset.aberto) return;
+  const max = parseFloat(getComputedStyle(p).lineHeight) * 2 + 1;
+  p.textContent = d.nome;
+  for (let k = d.lista.length - 1; k >= 1 && p.offsetHeight > max; k--)
+    p.innerHTML = `${esc(d.lista.slice(0, k).join(", "))} <button type="button" class="mais-nomes">+ ${d.lista.length - k} jogador${d.lista.length - k > 1 ? "es" : ""}</button>`;
+}
+const cabeTodos = () => DISCOS.forEach(cabeJog);
+let reajuste;
+document.fonts.ready.then(cabeTodos);
+addEventListener("resize", () => { cancelAnimationFrame(reajuste); reajuste = requestAnimationFrame(cabeTodos); });
+document.querySelectorAll(".grade").forEach(g => g.addEventListener("click", e => {
+  const b = e.target.closest(".mais-nomes, .menos-nomes"); if (!b) return;
+  const p = b.parentNode, d = DISCOS[b.closest("li").dataset.i];
+  if (b.classList.contains("mais-nomes")) {
+    p.innerHTML = `${esc(d.nome)} <button type="button" class="menos-nomes" aria-label="Mostrar menos">−</button>`;
+    p.dataset.aberto = 1;
+  } else { delete p.dataset.aberto; cabeJog(d); }
+}));
+
 // combo de jogadores: por número de discos, depois nome
 const tally = {};
-DISCOS.forEach(d => { tally[d.nome] = (tally[d.nome] || 0) + 1; });
+DISCOS.forEach(d => d.lista.forEach(p => { tally[p] = (tally[p] || 0) + 1; }));
 Object.keys(tally)
   .sort((a, b) => a.localeCompare(b, "pt-BR"))
   .forEach(p => {
@@ -670,7 +700,7 @@ const ORDENS = {
 const FILTROS = {
   ano:  {sel: $("#f-ano"),  de: anoDe},
   fmt:  {sel: $("#f-fmt"),  de: d => d.fmt},
-  pl:   {sel: $("#f-pl"),   de: d => d.nome},
+  pl:   {sel: $("#f-pl"),   de: d => d.lista},
   grav: {sel: $("#f-grav"), de: gravDe},
 };
 Object.values(FILTROS).forEach(f => { f.todas = [...f.sel.options]; });
@@ -678,7 +708,7 @@ function contexto() {
   for (const [k, f] of Object.entries(FILTROS)) {
     const conta = {};
     DISCOS.filter(casaBusca).forEach(d => {
-      if (Object.entries(FILTROS).every(([j, g]) => j === k || state[j] === "all" || g.de(d) === state[j])) conta[f.de(d)] = (conta[f.de(d)] || 0) + 1;
+      if (Object.entries(FILTROS).every(([j, g]) => j === k || state[j] === "all" || [].concat(g.de(d)).includes(state[j]))) [].concat(f.de(d)).forEach(v => { conta[v] = (conta[v] || 0) + 1; });
     });
     const ficam = f.todas.filter(o => o.value === "all" || conta[o.value] || o.value === state[k]);
     ficam.forEach(o => { if (o.dataset.n === undefined) return; o.dataset.n = conta[o.value] || 0; o.textContent = `${o.dataset.nome} (${o.dataset.n})`; });
@@ -690,7 +720,7 @@ function apply() {
   [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0, nMain = 0, nComp = 0, nCapa = 0;
   DISCOS.forEach(d => {
-    const ok = casaBusca(d) && (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.nome === state.pl) && (state.grav === "all" || gravDe(d) === state.grav);
+    const ok = casaBusca(d) && (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.lista.includes(state.pl)) && (state.grav === "all" || gravDe(d) === state.grav);
     d.el.hidden = !ok;
     if (ok) { n++; d.extra === "comp" ? nComp++ : d.extra === "capa" ? nCapa++ : nMain++; }
   });
@@ -698,6 +728,7 @@ function apply() {
   $("#sec-comp").hidden = !nComp;
   $("#sec-capa").hidden = !nCapa;
   $("#empty").hidden = n > 0;
+  cabeTodos();
   $("#total").textContent = n;
   $("#total-rot").textContent = n === 1 ? "disco" : "discos";
   $("#f-ord").value = state.ord;
@@ -749,7 +780,7 @@ const pol = f => f ? `${parseInt(f)} polegadas` : "";
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 // nomes com que o jogador aparece nos créditos de compositor do Discogs
 const COMO_COMPOSITOR = {"Pelé": ["Pelé", "Edson Arantes do Nascimento"], "Garrincha": ["Mané Garrincha", "Garrincha"]};
-const compoe = (d, w) => (COMO_COMPOSITOR[d.nome] || [d.nome]).some(n => w.split(", ").some(x => norm(x) === norm(n)));
+const compoe = (d, w) => d.lista.flatMap(p => COMO_COMPOSITOR[p] || [p]).some(n => w.split(", ").some(x => norm(x) === norm(n)));
 // faixa: título; intérprete da faixa (coletâneas) e compositores mais claros; a composição do jogador em negrito
 function faixaHtml(f, i, d) {
   const [t, a, w] = f, jog = w && compoe(d, w);
@@ -786,7 +817,7 @@ function fichaMostra(d) {
   fq("#ficha-titulo").textContent = d.titulo;
   const x = DETALHES[d.dg || d.slug] || {};
   const linhas = [
-    ["Jogador", d.nome],
+    [d.lista.length > 1 ? "Jogadores" : "Jogador", d.nome],
     [/ e |, /.test(x.int || "") ? "Intérpretes" : "Intérprete", x.int],
     ["Gravadora", d.grav], ["Código", d.cod], ["Ano", d.ano || "Desconhecido"],
     ["Formato", pol(d.fmt)], ["Rotação", x.rpm ? `${x.rpm} rpm` : ""],
