@@ -206,7 +206,12 @@ dialog.ficha[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-templat
 /* miniaturas de capa e contracapa embaixo da capa grande (só quando há contracapa) */
 .ficha-img.com-thumbs .ficha-capa{--sobe:38px}
 .ficha-thumbs{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px}
-.ficha-thumbs[hidden]{display:none}
+.ficha-thumbs[hidden],.ficha-thumbs button[hidden]{display:none}
+/* terceira imagem (ex.: a revista que trazia o disco): aparece no lugar da capa, sem girar */
+.ficha-anexo{position:absolute;inset:calc(10% - 38px) 10% calc(10% + 38px);width:80%;height:calc(80%);object-fit:contain;opacity:0;pointer-events:none;cursor:pointer;transition:opacity .3s;filter:drop-shadow(0 10px 24px var(--sombra-hover))}
+.ficha-img.no-anexo .ficha-capa{opacity:0;pointer-events:none}
+.ficha-img.no-anexo .ficha-anexo{opacity:1;pointer-events:auto}
+.ficha-capa{transition:transform .8s cubic-bezier(.45,.05,.2,1),opacity .3s}
 .ficha-thumbs button{width:52px;height:52px;padding:4px;border:1px solid var(--line);background:var(--paper);cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
 .ficha-thumbs button:hover{opacity:1}
 .ficha-thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--ink)}
@@ -364,7 +369,7 @@ dialog.tela-disco img.pol-7{--k:.763}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.46 · 13/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.47 · 13/12/2026</a>
 </div></footer>
 
 <dialog class="ficha" aria-labelledby="ficha-titulo" tabindex="-1">
@@ -392,9 +397,11 @@ dialog.tela-disco img.pol-7{--k:.763}
   <div class="ficha-conteudo">
     <div class="ficha-img">
       <div class="ficha-capa"><img class="frente" alt="" decoding="async"><img class="verso" alt="" decoding="async"></div>
+      <img class="ficha-anexo" alt="" decoding="async" hidden>
       <div class="ficha-thumbs" hidden>
         <button type="button" data-lado="capa" aria-label="Ver a capa" aria-pressed="true"><img alt=""></button>
         <button type="button" data-lado="contracapa" aria-label="Ver a contracapa" aria-pressed="false"><img alt=""></button>
+        <button type="button" data-lado="anexo" aria-label="Ver a revista" aria-pressed="false" hidden><img alt=""></button>
       </div>
       <button class="ficha-tela" type="button" aria-label="Ver a capa em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
@@ -424,7 +431,7 @@ const DISCOS = [
   {img:"13.jpg", nome:"Pelé", titulo:"Meu Mundo é uma Bola", ano:"1977", fmt:'7"', grav:"Atlantic", cod:"ATL 11023", dg:12176552},
   {img:"08.jpg", nome:"Figueroa", titulo:"A Grande Atração", ano:"1975", fmt:'7"', grav:"Independente", cod:"RA-001"},
   {img:"09.jpg", verso:"09-b.jpg", nome:"Zico", titulo:"Batuquê de Praia (c/ Fagner)", ano:"1982", fmt:'7"', grav:"CBS", cod:"43.092", dg:5781908},
-  {img:"54.jpg", verso:"54-b.jpg", nome:"Pelé", titulo:"Canção de Natal (Revista Manchete - Vida e Glória de Pelé, Documento Histórico)", ano:"1971", fmt:'7"', grav:"CID", cod:"SCDP 007", dg:6918996},
+  {img:"55.jpg", verso:"55-b.jpg", revista:"55-c.jpg", nome:"Pelé", titulo:"Canção de Natal (Revista Manchete - Vida e Glória de Pelé, Documento Histórico)", ano:"1971", fmt:'7"', grav:"CID", cod:"SCDP 007", dg:6918996},
   {img:"19.jpg", verso:"19-b.jpg", nome:"Raul Plassmann", titulo:"Eu Te Amo, Tu Me Amas", ano:null, fmt:'7"', grav:"Bemol", cod:"BMCS-625", dg:38738466},
   {img:"02.jpg", verso:"02-b.jpg", nome:"Junior", titulo:"Voa Canarinho", ano:"1982", fmt:'7"', grav:"RCA Especial", cod:"101.0862", dg:9801062},
   {img:"38.jpg", nome:"Pelé", titulo:"Perdão, Não Tem (c/ Elis Regina)", ano:"1971", fmt:'7"', grav:"Philips", cod:"6069 010", dg:10244305},
@@ -794,7 +801,14 @@ function faixasHtml(d) {
   if (!x) return `<h3>Faixas</h3><p class="sem">Faixas não informadas.</p>`;
   return x.lados.map(([l, fs]) => `<h3>${l ? "Lado " + l : "Faixas"}</h3><ol>${fs.map((f, i) => faixaHtml(f, i, d, l)).join("")}</ol>`).join("");
 }
+// lado mostrado: capa, contracapa (gira) ou anexo (a revista, no lugar da capa)
+const fichaAnexo = on => {
+  fq(".ficha-img").classList.toggle("no-anexo", on);
+  fq('.ficha-thumbs [data-lado="anexo"]').setAttribute("aria-pressed", String(on));
+  if (on) ["capa", "contracapa"].forEach(l => fq(`.ficha-thumbs [data-lado="${l}"]`).setAttribute("aria-pressed", "false"));
+};
 const fichaVira = v => {
+  fichaAnexo(false);
   const virado = fichaCapa.classList.toggle("virado", v);
   if (fichaCapa.classList.contains("tem-verso")) fichaCapa.setAttribute("aria-label", virado ? "Mostrar a capa" : "Mostrar a contracapa");
   fq('.ficha-thumbs [data-lado="capa"]').setAttribute("aria-pressed", String(!virado));
@@ -812,9 +826,15 @@ function fichaMostra(d) {
   const fr = fq(".ficha-capa .frente"), vs = fq(".ficha-capa .verso");
   fr.src = "covers/" + d.img; fr.alt = `Capa de ${d.titulo}`;
   vs.hidden = !d.verso; if (d.verso) { vs.src = "covers/" + d.verso; vs.alt = `Contracapa de ${d.titulo}`; } else vs.removeAttribute("src");
-  fq(".ficha-img").classList.toggle("com-thumbs", !!d.verso);
-  fq(".ficha-thumbs").hidden = !d.verso;
-  if (d.verso) { fq('.ficha-thumbs [data-lado="capa"] img').src = "covers/" + d.img; fq('.ficha-thumbs [data-lado="contracapa"] img').src = "covers/" + d.verso; }
+  const an = fq(".ficha-anexo"), thumbs = !!(d.verso || d.revista);
+  an.hidden = !d.revista; if (d.revista) { an.src = "covers/" + d.revista; an.alt = `Capa da revista de ${d.titulo}`; } else an.removeAttribute("src");
+  fq(".ficha-img").classList.toggle("com-thumbs", thumbs);
+  fq(".ficha-thumbs").hidden = !thumbs;
+  fq('.ficha-thumbs [data-lado="contracapa"]').hidden = !d.verso;
+  fq('.ficha-thumbs [data-lado="anexo"]').hidden = !d.revista;
+  if (thumbs) fq('.ficha-thumbs [data-lado="capa"] img').src = "covers/" + d.img;
+  if (d.verso) fq('.ficha-thumbs [data-lado="contracapa"] img').src = "covers/" + d.verso;
+  if (d.revista) fq('.ficha-thumbs [data-lado="anexo"] img').src = "covers/" + d.revista;
   fq(".ficha-rotulo").textContent = [[d.grav, d.cod].filter(Boolean).join(" "), d.ano || "ano desconhecido"].filter(Boolean).join(" · ");
   fq("#ficha-titulo").textContent = d.titulo;
   const x = DETALHES[d.dg || d.slug] || {};
@@ -832,7 +852,7 @@ function fichaMostra(d) {
   fq(".ficha-prox").disabled = pos < 0 || pos >= o.length - 1;
   fq(".ficha-conteudo").scrollTop = 0; fq(".ficha-corpo").scrollTop = 0;
   history.replaceState(null, "", location.pathname + location.search + "#" + d.slug);
-  [o[pos - 1], o[pos + 1]].forEach(x => x && [x.img, x.verso].forEach(f => { if (f) new Image().src = "covers/" + f; }));   // vizinhos prontos
+  [o[pos - 1], o[pos + 1]].forEach(x => x && [x.img, x.verso, x.revista].forEach(f => { if (f) new Image().src = "covers/" + f; }));   // vizinhos prontos
 }
 function fichaAbre(d, origem) {
   if (!d) return;
@@ -846,7 +866,8 @@ function fichaPasso(k) {
   if (n >= 0 && n < o.length) fichaMostra(o[n]);
 }
 fichaCapa.addEventListener("click", () => { if (fichaAtual && fichaAtual.verso) fichaVira(); });
-fq(".ficha-thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) fichaVira(b.dataset.lado === "contracapa"); });
+fq(".ficha-thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.lado === "anexo") fichaAnexo(true); else fichaVira(b.dataset.lado === "contracapa"); });
+fq(".ficha-anexo").addEventListener("click", () => fichaVira(false));
 fichaCapa.addEventListener("keydown", e => { if (fichaAtual && fichaAtual.verso && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fichaVira(); } });
 fq(".ficha-fechar").addEventListener("click", () => ficha.close());
 fq(".ficha-ant").addEventListener("click", () => fichaPasso(-1));
@@ -872,11 +893,12 @@ ficha.addEventListener("touchend", e => {
 // tela cheia: só a capa (ou a contracapa, se estiver virada) e o fechar
 fq(".ficha-tela").addEventListener("click", () => {
   if (!fichaAtual) return;
-  const verso = fichaCapa.classList.contains("virado") && fichaAtual.verso;
+  const anexo = fq(".ficha-img").classList.contains("no-anexo") && fichaAtual.revista;
+  const verso = !anexo && fichaCapa.classList.contains("virado") && fichaAtual.verso;
   const img = telaDisco.querySelector("img");
-  img.src = "covers/" + (verso ? fichaAtual.verso : fichaAtual.img);
-  img.alt = `${verso ? "Contracapa" : "Capa"} de ${fichaAtual.titulo}`;
-  img.className = `pol-${parseInt(fichaAtual.fmt) || 12}`;
+  img.src = "covers/" + (anexo ? fichaAtual.revista : verso ? fichaAtual.verso : fichaAtual.img);
+  img.alt = `${anexo ? "Capa da revista" : verso ? "Contracapa" : "Capa"} de ${fichaAtual.titulo}`;
+  img.className = anexo ? "" : `pol-${parseInt(fichaAtual.fmt) || 12}`;
   telaDisco.showModal();
 });
 telaDisco.querySelector(".tela-fechar").addEventListener("click", () => telaDisco.close());
