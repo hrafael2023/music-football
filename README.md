@@ -26,10 +26,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.44 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.45 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.45 | 13/12/2026 | O Mundo É Verde Amarelo: negrito na faixa A1, a que os jogadores cantam (campo `jog` no detalhes.js marca as faixas dos jogadores) |
 | v2.44 | 13/12/2026 | Discos coletivos: O Mundo É Verde Amarelo (Seleção de 1986, 23 jogadores) e SOS Vidas (Carlos Alberto Torres, Leão e Rivelino). Campo `jogadores:[...]`: cada jogador entra no filtro; no cartão, até 2 linhas de nomes e um botão “+ N jogadores” |
 | v2.43 | 13/12/2026 | Contracapas recortadas rente à capa (sem fundo, mesa ou parede) e endireitadas: 22 imagens ajustadas |
 | v2.42 | 13/12/2026 | Contracapas de 40 discos, do Discogs (recortadas e endireitadas quando a foto estava torta ou com fundo) |

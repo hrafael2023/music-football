@@ -364,7 +364,7 @@ dialog.tela-disco img.pol-7{--k:.763}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.44 · 13/12/2026</a>
+  <a class="ver" href="https://github.com/hrafael2023/music-football/commits/main" title="Histórico de versões">v2.45 · 13/12/2026</a>
 </div></footer>
 
 <dialog class="ficha" aria-labelledby="ficha-titulo" tabindex="-1">
@@ -413,7 +413,7 @@ dialog.tela-disco img.pol-7{--k:.763}
   <img alt="" decoding="async">
   <button class="tela-fechar ficha-fechar" type="button" aria-label="Fechar tela cheia">×</button>
 </dialog>
-<script src="detalhes.js?v=2.44"></script>
+<script src="detalhes.js?v=2.45"></script>
 <script>
 const DISCOS = [
   {img:"05.jpg", verso:"05-b.jpg", nome:"Pelé", titulo:"Moleque Danado", ano:"1979", fmt:'7"', grav:"Som Livre", cod:"401.6147", dg:9059767},
@@ -782,15 +782,17 @@ const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(
 const COMO_COMPOSITOR = {"Pelé": ["Pelé", "Edson Arantes do Nascimento"], "Garrincha": ["Mané Garrincha", "Garrincha"]};
 const compoe = (d, w) => d.lista.flatMap(p => COMO_COMPOSITOR[p] || [p]).some(n => w.split(", ").some(x => norm(x) === norm(n)));
 // faixa: título; intérprete da faixa (coletâneas) e compositores mais claros; a composição do jogador em negrito
-function faixaHtml(f, i, d) {
-  const [t, a, w] = f, jog = w && compoe(d, w);
+// "jog" no DETALHES (ex.: ["A1"]) marca as faixas cantadas pelos jogadores e substitui o negrito por composição
+function faixaHtml(f, i, d, l) {
+  const x = DETALHES[d.dg || d.slug] || {};
+  const [t, a, w] = f, jog = x.jog ? x.jog.includes(l + (i + 1)) : w && compoe(d, w);
   const cred = [a, w ? `(${w})` : ""].filter(Boolean).join(" ");
   return `<li${jog ? ' class="do-jog"' : ""}><span class="num">${i + 1}</span><span>${esc(t)}${cred ? ` <span class="cred">${a ? "— " : ""}${esc(cred)}</span>` : ""}</span></li>`;
 }
 function faixasHtml(d) {
   const x = DETALHES[d.dg || d.slug];
   if (!x) return `<h3>Faixas</h3><p class="sem">Faixas não informadas.</p>`;
-  return x.lados.map(([l, fs]) => `<h3>${l ? "Lado " + l : "Faixas"}</h3><ol>${fs.map((f, i) => faixaHtml(f, i, d)).join("")}</ol>`).join("");
+  return x.lados.map(([l, fs]) => `<h3>${l ? "Lado " + l : "Faixas"}</h3><ol>${fs.map((f, i) => faixaHtml(f, i, d, l)).join("")}</ol>`).join("");
 }
 const fichaVira = v => {
   const virado = fichaCapa.classList.toggle("virado", v);
