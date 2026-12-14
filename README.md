@@ -8,7 +8,8 @@ Discos de 7" e 12" lançados por jogadores de futebol brasileiros — recriaçã
 - `detalhes.js` — intérprete, rotação e faixas de cada disco (com os compositores), do Discogs, pela chave `dg`.
   Ao mudar esse arquivo, troque o `?v=` do `<script src="detalhes.js?v=…">` no `index.html` pela nova versão.
 - `disco/<código>/` — uma página por disco, só para compartilhar (prévia com a capa); leva à ficha na home.
-  Gerada por `python3 scripts/paginas.py` — rode de novo ao incluir ou mudar discos.
+- `og/` — imagens de compartilhamento (1200×630): `og/<código>.jpg` para cada disco (capa, jogador, título, gravadora · código · ano · formato) e `og/site.jpg` para a home.
+  Páginas e imagens são geradas por `python3 scripts/paginas.py` (precisa do Pillow) — rode de novo ao incluir ou mudar discos.
 
 Um clique no disco abre a ficha num box (como na Discografia da Literatura): jogador, intérprete, gravadora,
 código, ano, formato, rotação e faixas por lado, com os compositores; a faixa composta pelo jogador fica em negrito.
@@ -26,10 +27,11 @@ Para adicionar um disco: coloque a capa em `covers/` e acrescente uma linha em `
 
 ## Versões
 
-A versão aparece no rodapé (`v2.47 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
+A versão aparece no rodapé (`v2.48 · data`). A cada mudança publicada, atualize o número e a data no `<footer>` do `index.html`.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.48 | 13/12/2026 | Imagens de compartilhamento (OG, 1200×630) para cada disco e para a home; a home ganhou as tags og:/twitter:. Corrigido “None” no título das páginas dos discos coletivos |
 | v2.47 | 13/12/2026 | Vida e Glória de Pelé: selo do disco na horizontal e capa da revista Manchete como terceira imagem da ficha (campo `revista:"NN-c.jpg"`, com miniatura própria e tela cheia) |
 | v2.46 | 13/12/2026 | Canção de Natal: o LP O Mundo de Pelé (MIS 018) foi trocado pelo compacto que tem a faixa, encartado na revista Manchete (Vida e Glória de Pelé, Documento Histórico, 1971). Sem capa: fotos do disco recortadas em círculo sobre fundo branco |
 | v2.45 | 13/12/2026 | O Mundo É Verde Amarelo: negrito na faixa A1, a que os jogadores cantam (campo `jog` no detalhes.js marca as faixas dos jogadores) |
